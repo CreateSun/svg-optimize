@@ -1,0 +1,28 @@
+src/app/lib/ico.ts
+  s_3b293ba69e0460::t_4ec355026049e6 1-112
+src/app/components/SvgToIcoArticle.tsx
+  s_3b293ba69e0460::t_a3d8a16e5865a3 2,48,198
+  s_3b293ba69e0460::t_c0bda87382ef06 1,3-47,49-111,113-197
+src/app/svg-to-ico/page.tsx
+  s_3b293ba69e0460::t_c45db94fc54ac6 1-77
+src/app/components/SvgToIcoTool.tsx
+  s_3b293ba69e0460::t_acfcfb2ee2e48f 1-40,42-187,190-191,194-278
+src/app/lib/rasterize.ts
+  s_3b293ba69e0460::t_2b3f9cd3746e86 1-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.52-trip",
+  "base_commit_sha": "2d9953f5e049ee45df5f795cd356c63311be355f",
+  "prompts": {},
+  "sessions": {
+    "s_3b293ba69e0460": {
+      "agent_id": {
+        "tool": "kiro-desktop",
+        "id": "sess_604a60c8-63ea-4ecb-8e29-c3fefb5e97db",
+        "model": "claude-opus-5.5"
+      },
+      "human_author": "yucui <yucui@trip.com>"
+    }
+  }
+}
