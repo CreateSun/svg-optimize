@@ -31,6 +31,7 @@ const ENTRIES: Entry[] = [
   { path: "/svg-edit", changeFrequency: "weekly", priority: 0.8 },
   { path: "/svg-compressor", changeFrequency: "weekly", priority: 0.8 },
   { path: "/svg-optimization", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/svg-to-ico", changeFrequency: "weekly", priority: 0.9 },
   { path: "/what-is-svg", changeFrequency: "monthly", priority: 0.6 },
   { path: "/svg-vs-png", changeFrequency: "monthly", priority: 0.6 },
   { path: "/svg-viewbox", changeFrequency: "monthly", priority: 0.6 },

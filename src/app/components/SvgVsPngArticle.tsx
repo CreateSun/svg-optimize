@@ -138,7 +138,16 @@ export function SvgVsPngArticle() {
           simple geometry. A navigation icon that appears at several sizes is a
           good candidate, as is a diagram whose lines should remain clear when
           readers zoom in. Check any fonts and effects used by the original
-          artwork during export.
+          artwork during export. Where a bitmap is unavoidable, such as the
+          favicon.ico that browsers still request, render it from the SVG at each
+          size; the{" "}
+          <Link
+            href="/svg-to-ico"
+            className="text-blue-700 underline underline-offset-4"
+          >
+            SVG to ICO converter
+          </Link>{" "}
+          does that in the browser.
         </p>
         <p>
           Photographs, screenshots, and images with fine texture usually fit PNG

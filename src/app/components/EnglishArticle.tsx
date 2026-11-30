@@ -150,7 +150,14 @@ export function EnglishArticle() {
             NaN in path data
           </Link>{" "}
           page shows how to check for the one failure this tool will not report
-          on its own. To understand what the coordinate box in your file
+          on its own. Need a favicon from the optimized file? The{" "}
+          <Link
+            href="/svg-to-ico"
+            className="text-blue-700 underline underline-offset-4"
+          >
+            SVG to ICO converter
+          </Link>{" "}
+          packs 16, 32 and 48 pixel versions into one favicon.ico. To understand what the coordinate box in your file
           actually does, read{" "}
           <Link
             href="/svg-viewbox"

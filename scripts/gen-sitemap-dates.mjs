@@ -28,6 +28,11 @@ const PAGE_SOURCES = {
     "src/app/svg-optimization/page.tsx",
     "src/app/components/SvgOptimizationArticle.tsx",
   ],
+  "/svg-to-ico": [
+    "src/app/svg-to-ico/page.tsx",
+    "src/app/components/SvgToIcoArticle.tsx",
+    "src/app/components/SvgToIcoTool.tsx",
+  ],
   "/what-is-svg": ["src/app/what-is-svg/page.tsx", "src/app/components/WhatIsSvgArticle.tsx"],
   "/svg-vs-png": ["src/app/svg-vs-png/page.tsx", "src/app/components/SvgVsPngArticle.tsx"],
   "/svg-viewbox": ["src/app/svg-viewbox/page.tsx", "src/app/components/SvgViewBoxArticle.tsx"],
