@@ -78,6 +78,28 @@ export function EnglishArticle() {
           in the surrounding page. A smaller file is useful only if it still meets
           your visual, accessibility, and interaction requirements.
         </p>
+        <p>
+          The question most people arrive with is how to compress an SVG file, or
+          how to make an SVG file smaller without breaking it. The short answer:
+          open the file in the{" "}
+          <Link
+            href="/svg-compressor"
+            className="text-blue-700 underline underline-offset-4"
+          >
+            SVG compressor
+          </Link>
+          , leave the cleanup switches on, check path simplification in the
+          preview, and download the result. That page also covers cleaning up and
+          simplifying a file, batch runs, and what each switch changes. If you are
+          unsure what the format itself is, start with{" "}
+          <Link
+            href="/what-is-svg"
+            className="text-blue-700 underline underline-offset-4"
+          >
+            what an SVG is
+          </Link>
+          .
+        </p>
       </section>
 
       <section className="space-y-4">

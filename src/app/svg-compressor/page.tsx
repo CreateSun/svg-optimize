@@ -5,9 +5,9 @@ import {
   compressorFaqs,
 } from "../components/CompressorArticle";
 
-const title = "SVG Compressor — Batch SVG Files in the Browser";
+const title = "SVG Compressor — Compress, Clean Up and Simplify SVG Files";
 const description =
-  "Compress several SVG files in your browser, compare each result, and download them one by one. Processing stays on your device and files are not uploaded.";
+  "How to compress an SVG file: drop it in the browser, leave the cleanup switches on, check path simplification in the preview, then download. Files are not uploaded.";
 
 export const metadata: Metadata = {
   title,
@@ -60,7 +60,7 @@ export default function SvgCompressorPage() {
     <>
       <HomePage
         heading="SVG Compressor"
-        lede="Run an svg compressor on several files at once, then compare the size of each result before you download it."
+        lede="Compress, clean up, or simplify an SVG file in the browser, then compare the size of each result before you download it."
         article={<CompressorArticle />}
       />
       <script

@@ -29,6 +29,16 @@ export const compressorFaqs: readonly {
     answer:
       "Leave Remove viewBox off when you need the SVG to scale with its coordinate box intact. Also keep optional removals off unless you know the content is unnecessary. For assets with referenced IDs or accessibility text, turn off cleanupIDs, removeTitle, or removeDesc as appropriate, even though those three start enabled.",
   },
+  {
+    question: "How do I clean up an SVG file?",
+    answer:
+      "Drop the file here and leave the default switches on. Cleanup removes comments, editor metadata, unused definitions, empty containers, and redundant attributes, so the drawing is left without the extra markup an editor added. There is no separate clean-up mode and no clean-up-only tool on this page: the same switches that clean up also rewrite styles, numbers, and paths. Turn off path, style, and ID options if you only want the unused markup gone.",
+  },
+  {
+    question: "Can this tool simplify an SVG path?",
+    answer:
+      "Yes. Path data simplification, path merging, and group collapsing start enabled, so coordinates and repeated structure are rewritten into a shorter form. How much a path changes depends on its source, and there is no slider for the strength. This is not an image tracer: it does not turn a PNG or a photo into vector shapes, and embedded raster images are not recompressed.",
+  },
 ];
 
 export function CompressorArticle() {
@@ -132,6 +142,46 @@ export function CompressorArticle() {
           restore the defaults. If you use Reset to compare settings, you must
           select the transformations you want again. Keep the original separately
           rather than treating Reset as a way to recover its exact contents.
+        </p>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl font-bold text-blue-700">
+          How to clean up and simplify an SVG file
+        </h2>
+        <p>
+          Cleaning up an SVG means removing what an editor left behind: comments,
+          metadata, editor namespaces, unused definitions, empty containers, and
+          attributes that add bytes without changing the picture. Use the file
+          chooser or the drop area, leave the removal switches at their defaults,
+          and compare the preview with the original. Nothing is installed and no
+          source file is overwritten, so you can keep the export and clean up a
+          copy.
+        </p>
+        <p>
+          Simplifying is a different kind of change. Path data is rewritten into a
+          shorter form, coordinates are rounded to three decimal places, repeated
+          structure is merged, and groups are collapsed. These switches also start
+          enabled. That means one pass both cleans up the file and simplifies its
+          geometry, which is convenient for an icon set but makes the two effects
+          hard to separate. If you only want the unused markup gone, turn the path,
+          style, and ID options off and leave the removal options on.
+        </p>
+        <p>
+          There is no strength slider and no separate clean-up button. Every switch
+          is a yes-or-no plugin, and changing one recomputes the output from the
+          file held in the session. If a simplified path loses a fine detail,
+          turning path simplification off restores the geometry from that session
+          copy; it is not an undo history, so re-select the switches you still want
+          rather than relying on Reset. For a file whose result comes back blank,
+          the{" "}
+          <Link
+            href="/svg-nan-path"
+            className="text-blue-700 underline underline-offset-4"
+          >
+            NaN in path data
+          </Link>{" "}
+          page explains the one failure this tool will not warn you about.
         </p>
       </section>
 
