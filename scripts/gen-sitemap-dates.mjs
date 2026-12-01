@@ -33,6 +33,11 @@ const PAGE_SOURCES = {
     "src/app/components/SvgToIcoArticle.tsx",
     "src/app/components/SvgToIcoTool.tsx",
   ],
+  "/svg-to-pdf": [
+    "src/app/svg-to-pdf/page.tsx",
+    "src/app/components/SvgToPdfArticle.tsx",
+    "src/app/components/SvgToPdfTool.tsx",
+  ],
   "/what-is-svg": ["src/app/what-is-svg/page.tsx", "src/app/components/WhatIsSvgArticle.tsx"],
   "/svg-vs-png": ["src/app/svg-vs-png/page.tsx", "src/app/components/SvgVsPngArticle.tsx"],
   "/svg-viewbox": ["src/app/svg-viewbox/page.tsx", "src/app/components/SvgViewBoxArticle.tsx"],

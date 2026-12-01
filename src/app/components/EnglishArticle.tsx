@@ -157,7 +157,14 @@ export function EnglishArticle() {
           >
             SVG to ICO converter
           </Link>{" "}
-          packs 16, 32 and 48 pixel versions into one favicon.ico. To understand what the coordinate box in your file
+          packs 16, 32 and 48 pixel versions into one favicon.ico, and the{" "}
+          <Link
+            href="/svg-to-pdf"
+            className="text-blue-700 underline underline-offset-4"
+          >
+            SVG to PDF converter
+          </Link>{" "}
+          keeps the drawing as vectors when it has to go into a document. To understand what the coordinate box in your file
           actually does, read{" "}
           <Link
             href="/svg-viewbox"

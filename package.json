@@ -22,10 +22,12 @@
     "@opennextjs/cloudflare": "^1.20.19",
     "@uiw/react-codemirror": "^4.25.10",
     "clsx": "^2.1.1",
+    "jspdf": "4.2.1",
     "lucide-react": "^1.18.0",
     "next": "16.4.6",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "svg2pdf.js": "2.9.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

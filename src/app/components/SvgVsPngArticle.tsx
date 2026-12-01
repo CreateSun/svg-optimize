@@ -147,7 +147,15 @@ export function SvgVsPngArticle() {
           >
             SVG to ICO converter
           </Link>{" "}
-          does that in the browser.
+          does that in the browser. When the artwork has to go into a printed or
+          shared document, a{" "}
+          <Link
+            href="/svg-to-pdf"
+            className="text-blue-700 underline underline-offset-4"
+          >
+            PDF made from the SVG
+          </Link>{" "}
+          keeps it vector instead of freezing it at one pixel size.
         </p>
         <p>
           Photographs, screenshots, and images with fine texture usually fit PNG

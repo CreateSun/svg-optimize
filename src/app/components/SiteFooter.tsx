@@ -57,6 +57,12 @@ export function SiteFooter({ lang }: { lang: "en" | "zh" }) {
             {lang === "zh" ? "SVG 转 ICO" : "SVG to ICO"}
           </Link>
           <Link
+            href="/svg-to-pdf"
+            className="text-blue-600 hover:text-gray-700"
+          >
+            {lang === "zh" ? "SVG 转 PDF" : "SVG to PDF"}
+          </Link>
+          <Link
             href={lang === "en" ? "/privacy" : "/zh/privacy"}
             className="text-blue-600 hover:text-gray-700"
           >
