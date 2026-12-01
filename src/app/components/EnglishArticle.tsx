@@ -56,11 +56,90 @@ export const englishFaqs: readonly EnglishFaq[] = [
     answer:
       "Yes. You can use the svg optimizer without paying or creating an account. The available checkbox settings, previews, copy formats, and individual file downloads are free to use. Keep your original files so you can compare results and revisit settings later.",
   },
+  {
+    question: "What is the best free SVG optimizer?",
+    answer:
+      "There is no single best answer, because the free SVG optimizers differ in where they run. SVG Optimize runs SVGO in your browser, processes several files in one session, and never uploads them. SVGOMG is also browser-based but works one file at a time. svgo.dev is the documentation and playground for the SVGO command-line tool. svgoptimizer.com is a browser-based optimizer that also keeps files on your device. Pick by whether you need batch runs, which switches you want to control, and whether the file may leave your machine.",
+  },
+  {
+    question: "How does SVG Optimize compare with SVGOMG?",
+    answer:
+      "Both run SVGO locally in the browser, so neither uploads your file. SVGOMG opens one SVG at a time and exposes the full plugin list; it is a good way to inspect a single asset closely. SVG Optimize accepts a batch of files, keeps a preview per file, and offers copy output as raw markup, Base64, or URL-encoded data URI. Engine versions can differ between the two, so the same switches may not produce byte-identical output.",
+  },
 ];
 
 export function EnglishArticle() {
   return (
     <article className="w-full min-w-0 max-w-4xl space-y-8 break-words text-left text-base leading-7 text-gray-800">
+      <section className="space-y-4">
+        <h2 className="text-2xl font-bold text-blue-700">
+          How SVG Optimize compares with other free SVG optimizers
+        </h2>
+        <p>
+          SVG Optimize is a free SVG optimizer that runs SVGO entirely in your
+          browser: files are never uploaded, several files can be processed in one
+          session, and the result can be copied as raw markup, Base64, or a
+          URL-encoded data URI. The other free optimizers differ mainly in where
+          they run and how many files they handle at once.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[42rem] border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-gray-300">
+                <th className="py-2 pr-4 font-semibold">Tool</th>
+                <th className="py-2 pr-4 font-semibold">Where it runs</th>
+                <th className="py-2 pr-4 font-semibold">Files uploaded?</th>
+                <th className="py-2 pr-4 font-semibold">Batch in one session</th>
+                <th className="py-2 font-semibold">Price</th>
+              </tr>
+            </thead>
+            <tbody className="align-top">
+              <tr className="border-b border-gray-200">
+                <td className="py-2 pr-4 font-medium">SVG Optimize</td>
+                <td className="py-2 pr-4">Browser, bundled SVGO</td>
+                <td className="py-2 pr-4">No</td>
+                <td className="py-2 pr-4">Yes</td>
+                <td className="py-2">Free, no account</td>
+              </tr>
+              <tr className="border-b border-gray-200">
+                <td className="py-2 pr-4 font-medium">SVGOMG</td>
+                <td className="py-2 pr-4">Browser, SVGO GUI</td>
+                <td className="py-2 pr-4">No</td>
+                <td className="py-2 pr-4">One file at a time</td>
+                <td className="py-2">Free</td>
+              </tr>
+              <tr className="border-b border-gray-200">
+                <td className="py-2 pr-4 font-medium">SVGO (svgo.dev)</td>
+                <td className="py-2 pr-4">Node.js CLI; docs and playground</td>
+                <td className="py-2 pr-4">No</td>
+                <td className="py-2 pr-4">Whole folders via CLI</td>
+                <td className="py-2">Free, open source</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-4 font-medium">SVG Optimizer (svgoptimizer.com)</td>
+                <td className="py-2 pr-4">Browser, WebAssembly</td>
+                <td className="py-2 pr-4">No</td>
+                <td className="py-2 pr-4">Check the current page</td>
+                <td className="py-2">Free</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-gray-600">
+          Based on each vendor&apos;s own description in December 2026. Engine
+          versions differ, so the same switches may not produce byte-identical
+          output across tools. For measured before-and-after figures from real
+          files, see{" "}
+          <Link
+            href="/svg-optimization"
+            className="text-blue-700 underline underline-offset-4"
+          >
+            SVG optimization
+          </Link>
+          .
+        </p>
+      </section>
+
       <section className="space-y-4">
         <h2 className="text-2xl font-bold text-blue-700">
           What an svg optimize pass removes

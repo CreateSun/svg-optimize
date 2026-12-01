@@ -3,8 +3,8 @@ import { Metadata } from "next";
 import { HomePage } from "./components/home";
 import { EnglishArticle, englishFaqs } from "./components/EnglishArticle";
 
-const title = "SVG Optimize — Free Local SVG Optimizer for Browsers";
-const description = "Use SVG Optimize to reduce SVG file size with adjustable settings and previews; your files stay in the browser and are not uploaded.";
+const title = "SVG Optimizer — Free, Local, No Upload";
+const description = "SVG Optimize is a free SVG optimizer that runs entirely in your browser. It removes editor metadata, unused groups and excess precision — a Figma export we measured lost 55% — and your files are never uploaded.";
 
 export const metadata: Metadata = {
   title,

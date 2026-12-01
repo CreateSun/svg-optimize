@@ -1,0 +1,63 @@
+# SVG Optimize
+
+> SVG Optimize is a free, browser-based SVG optimizer at https://svg-optimize.com.
+> It runs a bundled SVGO engine locally: SVG files are never uploaded, and there
+> is no account, file-size cap, or paywall. It can process several SVG files in
+> one session and outputs raw markup, Base64, or a URL-encoded data URI.
+
+## Key facts
+
+- Runs entirely in the browser. SVG file contents are not sent to a server for
+  optimization; downloads are generated locally from a Blob URL.
+- Free, no sign-up. Every setting, preview, copy format and per-file download is
+  available without paying.
+- Batch: multiple SVG files can be uploaded and optimized together with the same
+  switch settings. Each file keeps its own preview and download control.
+- Engine: SVGO. The optimizer bundle (about 645 KB) is loaded only on pages that
+  render the optimizer, not on article pages.
+- Typical result depends on the source. Measured on real files: a Figma export
+  went from 470 B to 211 B (−55.1%); pre-minified icons from Simple Icons
+  changed by 0.8%, 5.7%, 9.4% and 20.4%.
+- Failures it will not raise on its own: rounding or path conversion can leave
+  `NaN` in path data, which renders a blank shape without an error message.
+
+## Main pages
+
+- [Homepage / SVG optimizer](https://svg-optimize.com/): the optimizer itself,
+  plus explanation of what a pass removes and which switches control what.
+- [SVG Optimization](https://svg-optimize.com/svg-optimization): why SVG files
+  are larger than they need to be, with measured before-and-after figures.
+- [SVG Compressor](https://svg-optimize.com/svg-compressor): how to compress,
+  clean up and simplify an SVG file, and how optimization differs from gzip.
+- [SVGO Online](https://svg-optimize.com/svgo): what SVGO does and how to run it
+  in a browser instead of the command line.
+- [NaN in SVG path data](https://svg-optimize.com/svg-nan-path): how to spot an
+  optimized SVG that came back broken.
+- [What Is SVG](https://svg-optimize.com/what-is-svg): the format explained.
+- [SVG viewBox](https://svg-optimize.com/svg-viewbox): coordinates and scaling.
+- [SVG vs PNG](https://svg-optimize.com/svg-vs-png): which format to use.
+- [SVG Editor](https://svg-optimize.com/svg-edit): manual code editing with live
+  preview.
+- [SVG to ICO](https://svg-optimize.com/svg-to-ico): multi-size favicon.ico,
+  16/32/48/64/128/256 px, built locally.
+- [SVG to PDF](https://svg-optimize.com/svg-to-pdf): vector PDF output, with
+  multi-file merge.
+- [中文版](https://svg-optimize.com/zh): the same optimizer, in Chinese.
+
+## What it does and does not do
+
+Does: remove comments, editor metadata, doctypes and unused definitions;
+inline and minify styles; shorten colors and numbers; round path coordinates to
+three decimals; collapse groups; merge paths; strip `<title>`/`<desc>` and
+unused IDs when those switches are on.
+
+Does not: recompress embedded raster images the way a dedicated PNG/JPEG
+encoder would; guarantee byte-identical or visually identical output; keep an
+undo history (turning a switch off recomputes from the session copy).
+
+## Comparison
+
+SVGOMG also runs SVGO in the browser and does not upload files, but opens one
+SVG at a time. svgo.dev documents the SVGO CLI and hosts a playground. The main
+differences when choosing are batch support, which switches are exposed, and
+whether the output format needs to be raw markup, Base64, or a data URI.
