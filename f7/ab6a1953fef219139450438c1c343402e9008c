@@ -1,0 +1,28 @@
+src/app/components/ZhArticle.tsx
+  s_381580ad743f76::t_10025fb635be19 42,163-164,173-175
+public/config.json
+  s_381580ad743f76::t_085f4a62a48497 65,140,204,209
+src/app/components/SvgOptimizationArticle.tsx
+  s_381580ad743f76::t_5bf8f0ce353321 87
+  s_381580ad743f76::t_10025fb635be19 88-91,218,222-224
+src/app/components/EnglishArticle.tsx
+  s_381580ad743f76::t_10025fb635be19 47,301-303,314-318,323,329
+src/app/components/CompressorArticle.tsx
+  s_381580ad743f76::t_10025fb635be19 30,35,124-130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "f7ab6a1953fef219139450438c1c343402e9008c",
+  "prompts": {},
+  "sessions": {
+    "s_381580ad743f76": {
+      "agent_id": {
+        "tool": "kiro-desktop",
+        "id": "sess_dafede40-c6b5-460a-a79e-be15c5f25280",
+        "model": "auto"
+      },
+      "human_author": "yucui <yucui@trip.com>"
+    }
+  }
+}
