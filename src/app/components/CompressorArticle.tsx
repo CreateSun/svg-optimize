@@ -27,12 +27,12 @@ export const compressorFaqs: readonly {
   {
     question: "Which setting should I leave off?",
     answer:
-      "Leave Remove viewBox off when you need the SVG to scale with its coordinate box intact. Also keep optional removals off unless you know the content is unnecessary. For assets with referenced IDs or accessibility text, turn off cleanupIDs, removeTitle, or removeDesc as appropriate, even though those three start enabled.",
+      "Leave Remove viewBox off when you need the SVG to scale with its coordinate box intact. Also keep optional removals off unless you know the content is unnecessary. For assets with referenced IDs or accessibility text, leave cleanupIDs, removeTitle, and removeDesc off, which is how they start. Turn them on only for standalone decorative files.",
   },
   {
     question: "How do I clean up an SVG file?",
     answer:
-      "Drop the file here and leave the default switches on. Cleanup removes comments, editor metadata, unused definitions, empty containers, and redundant attributes, so the drawing is left without the extra markup an editor added. There is no separate clean-up mode and no clean-up-only tool on this page: the same switches that clean up also rewrite styles, numbers, and paths. Turn off path, style, and ID options if you only want the unused markup gone.",
+      "Drop the file here and leave the default switches on. Cleanup removes comments, editor metadata, unused definitions, empty containers, and redundant attributes, so the drawing is left without the extra markup an editor added. There is no separate clean-up mode and no clean-up-only tool on this page: the same switches that clean up also rewrite styles, numbers, and paths. Turn off path and style options if you only want the unused markup gone. ID cleanup, title and description removal already start off.",
   },
   {
     question: "Can this tool simplify an SVG path?",
@@ -121,11 +121,13 @@ export function CompressorArticle() {
           to compare adjustments without expecting a particular reduction.
         </p>
         <p>
-          Some enabled switches change more than size. cleanupIDs can break CSS
-          or script references. removeTitle and removeDesc can remove
-          accessibility text. Shapes can be rewritten as paths, and styles can
-          be converted to attributes, affecting how you later edit or select
-          elements. Check these choices against the way the asset is embedded,
+          Some switches change more than size. cleanupIDs can break CSS or
+          script references, removeTitle and removeDesc can remove
+          accessibility text, and converting shapes to paths changes how you
+          later edit or select elements. All four start off, so the default
+          result keeps IDs, titles, descriptions and basic shapes; turn them on
+          when you know the file does not need them. Styles can also be converted
+          to attributes, which is on by default. Check these choices against the way the asset is embedded,
           styled, and used.
         </p>
         <p>

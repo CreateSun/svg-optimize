@@ -39,7 +39,7 @@ export const zhFaqs: readonly ZhFaq[] = [
   {
     question: "优化会破坏 SVG 里的 CSS 或 JavaScript 引用吗？",
     answer:
-      "有可能。cleanupIDs 默认开启，会改写或删除被 CSS、JavaScript 引用的 ID；样式内联和结构合并也可能影响选择器。涉及引用时先关掉相关插件，并放回实际页面测试。",
+      "开启 cleanupIDs 时有可能。它默认关闭，因为会改写或删除被 CSS、JavaScript 引用的 ID；样式内联和结构合并也可能影响选择器。涉及引用时保持相关插件关闭，并放回实际页面测试。",
   },
   {
     question: "有文件大小限制吗？",
@@ -160,8 +160,8 @@ export function SvgOptimizeZhArticle() {
           </li>
           <li>
             <strong>样式与结构。</strong>属性清理、样式内联与压缩、样式转属性、颜色
-            缩写、分组简化、冗余属性清理默认开启；基本图形可能被改写成 path，公共
-            属性会在分组和子元素之间移动；路径合并和变换简化也是开启的。这几项都建议
+            缩写、分组简化、冗余属性清理默认开启；公共属性会在分组和子元素之间移动；路径合并和变换简化也是开启的；
+            把基本图形改写成 path 默认关闭。这几项都建议
             看一眼渲染结果。
           </li>
           <li>
@@ -170,9 +170,9 @@ export function SvgOptimizeZhArticle() {
             以保留显式尺寸；删除根节点 xmlns 同样默认关闭。
           </li>
           <li>
-            <strong>文本与引用。</strong>removeTitle 和 removeDesc 默认开启，会删掉
-            无障碍文本，文件需要时就关掉。cleanupIDs 默认开启，可能破坏指向这些 ID 的
-            CSS 或脚本引用。接受结果前先检查内外部引用。
+            <strong>文本与引用。</strong>removeTitle、removeDesc 和 cleanupIDs 默认关闭，因为它们会删掉
+            无障碍文本，或破坏指向这些 ID 的 CSS 与脚本引用。纯装饰、独立使用的
+            文件可以自己打开。接受结果前先检查内外部引用。
           </li>
           <li>
             <strong>可选删除与排序。</strong>删除位图、删除 style 元素、删除 script

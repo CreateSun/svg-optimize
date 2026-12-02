@@ -84,8 +84,11 @@ export function SvgOptimizationArticle() {
           How much smaller it actually gets
         </h2>
         <p>
-          We ran the same optimizer over five real files, all with default
-          settings. The spread is the point:
+          We ran the same optimizer over five real files on 2026-11-25, when
+          title and description removal, ID cleanup and shape-to-path conversion
+          were still on by default. Those four now start off, so the same
+          library icons shrink a little less today, mostly because their{" "}
+          <code>&lt;title&gt;</code> stays. The spread is the point:
         </p>
         <div className="overflow-x-auto">
           <table className="w-full min-w-0 border-collapse text-sm">
@@ -212,13 +215,13 @@ export function SvgOptimizationArticle() {
           reference inside the file, which is correct in isolation. Inline three
           optimized icons on one page and two of them can end up with a gradient
           called <code>a</code>; the first one wins and the others render wrong
-          or empty. Keeping ID cleanup off for icons you inline is the simple fix.
+          or empty. ID cleanup starts off here; keeping it off for icons you inline is the simple fix.
         </p>
         <p>
           <strong>The accessible name disappears.</strong> <code>removeTitle</code>{" "}
-          and <code>removeDesc</code> start enabled, and a screen reader that was
-          announcing the graphic now announces nothing. If the SVG carries
-          meaning rather than decoration, leave those two off.
+          and <code>removeDesc</code> start off in this tool for that reason. If
+          you switch them on and the SVG carries meaning rather than decoration,
+          a screen reader that was announcing the graphic now announces nothing.
         </p>
       </section>
 

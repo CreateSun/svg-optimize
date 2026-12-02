@@ -44,7 +44,7 @@ export const englishFaqs: readonly EnglishFaq[] = [
   {
     question: "Can optimization break CSS or JavaScript references inside an SVG?",
     answer:
-      "Yes. ID cleanup is on by default and can change or remove IDs referenced by CSS or JavaScript. Style conversion and structural changes can also affect selectors. Disable the relevant switches and test the SVG in its actual page, where external references and interactions matter.",
+      "Yes, if ID cleanup is on. It is off by default because it can change or remove IDs referenced by CSS or JavaScript. Style conversion and structural changes can also affect selectors. Keep the relevant switches off and test the SVG in its actual page, where external references and interactions matter.",
   },
   {
     question: "Is there a file size limit?",
@@ -298,9 +298,9 @@ export function EnglishArticle() {
             <strong>Styles and structure.</strong> Attribute cleanup, style
             inlining and minification, style conversion to attributes, color
             shortening, group simplification, and redundant attribute cleanup are
-            on by default. Basic shapes can be rewritten as paths, and shared
-            attributes can move between a group and its children. Path merging and
-            transform simplification are also on. These changes warrant a visual
+            on by default. Shared attributes can move between a group and its
+            children, and path merging and transform simplification are also on.
+            Rewriting basic shapes as paths is off by default. These changes warrant a visual
             check.
           </li>
           <li>
@@ -311,22 +311,22 @@ export function EnglishArticle() {
             and height. Root xmlns removal is off as well.
           </li>
           <li>
-            <strong>Text and references.</strong> removeTitle and removeDesc are
-            on by default and can remove accessibility text. Turn them off when
-            the file needs its title or description. cleanupIDs is also on and
-            can break CSS or script references that point at those IDs. Check
-            embedded and surrounding references before accepting changes.
+            <strong>Text and references.</strong> removeTitle, removeDesc and
+            cleanupIDs are off by default, because they can remove accessibility
+            text or break CSS and script references that point at those IDs.
+            Turn them on when the file is purely decorative and standalone, and
+            check surrounding references before accepting the result.
           </li>
           <li>
             <strong>Optional removals and ordering.</strong> Raster image removal,
             style element removal, script element removal, attribute sorting, and
-            list value cleanup are off by default. Removing an entire style or
+            list value cleanup are off by default as well. Removing an entire style or
             script element is different from simplifying its surrounding markup;
             enable those options only when that content is unnecessary.
           </li>
         </ul>
         <p>
-          Reset turns every plugin off; it does not restore defaults. Changing a
+          Reset turns every plugin off; it does not restore the safe defaults. Changing a
           checkbox recomputes from the file retained in the current session, without
           keeping an undo history. Even with plugins off, processing strips empty
           style and defs tags, so do not expect byte-identical output.

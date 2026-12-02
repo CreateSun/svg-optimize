@@ -62,8 +62,7 @@
       {
         "id": "cleanupIDs",
         "name": "清除ID",
-        "name_en": "Cleanup IDs",
-        "active": true
+        "name_en": "Cleanup IDs"
       },
       {
         "id": "removeRasterImages",
@@ -138,8 +137,7 @@
       {
         "id": "convertShapeToPath",
         "name": "图形转路径",
-        "name_en": "Convert shape to path",
-        "active": true
+        "name_en": "Convert shape to path"
       },
       {
         "id": "moveElemsAttrsToGroup",
@@ -203,14 +201,12 @@
       {
         "id": "removeTitle",
         "name": "移除<title>",
-        "name_en": "Remove <title>",
-        "active": true
+        "name_en": "Remove <title>"
       },
       {
         "id": "removeDesc",
         "name": "移除<desc>",
-        "name_en": "Remove <desc>",
-        "active": true
+        "name_en": "Remove <desc>"
       },
       {
         "id": "removeDimensions",
