@@ -1,0 +1,19 @@
+src/app/sitemap-dates.json
+  s_ad014eeb457e32::t_060883f959e482 2-3,6-7,13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "78894b314e672e9456c1366d8807e8243d87ddbc",
+  "prompts": {},
+  "sessions": {
+    "s_ad014eeb457e32": {
+      "agent_id": {
+        "tool": "kiro-desktop",
+        "id": "sess_7c6b710e-3eac-405e-a135-eb03ec889408",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "yucui <yucui@trip.com>"
+    }
+  }
+}
