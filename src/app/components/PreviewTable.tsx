@@ -13,6 +13,7 @@ type PreviewTableProps = {
   results: SvgResult[];
   onCopy: (id: string, type: "optimize" | "base64" | "encode") => void;
   onDownload: (id: string) => void;
+  onDownloadAll: () => void;
   onDelete: (id: string) => void;
   t: (key: string) => string;
 };
@@ -21,6 +22,7 @@ export default function PreviewTable({
   results,
   onCopy,
   onDownload,
+  onDownloadAll,
   onDelete,
   t,
 }: PreviewTableProps) {
@@ -29,6 +31,17 @@ export default function PreviewTable({
     "w-full h-40 border rounded-lg p-3 text-xs font-mono resize-none bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all";
   return (
     <div className="overflow-x-scroll sm:w-[350px] md:w-full">
+      {results.length > 1 && (
+        <div className="mb-3 flex justify-end">
+          <button
+            type="button"
+            className="bg-green-600 hover:bg-green-700 text-white rounded px-3 py-2 text-sm font-medium transition"
+            onClick={onDownloadAll}
+          >
+            {t("download_all_zip")} ({results.length})
+          </button>
+        </div>
+      )}
       <table className="min-w-full bg-white rounded shadow text-sm border border-gray-100">
         <thead>
           <tr className="bg-gray-50">

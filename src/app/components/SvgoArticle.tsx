@@ -121,7 +121,7 @@ export function SvgoArticle() {
               </tr>
               <tr className="border-b border-gray-100 align-top">
                 <td className="py-2 pr-4 font-semibold">Several files</td>
-                <td className="py-2 pr-4">Each file is previewed and downloaded on its own.</td>
+                <td className="py-2 pr-4">Each file is previewed on its own; download them one by one or all together as a .zip.</td>
                 <td className="py-2">Scripts and CI can process a folder.</td>
               </tr>
               <tr className="align-top">
@@ -205,7 +205,7 @@ export function SvgoArticle() {
           >
             SVG Compressor
           </Link>{" "}
-          for several files. Each is downloaded on its own, with no zip. Shared
+          for several files, which you can download individually or as one .zip. Shared
           settings can affect different drawings differently, so examine every
           result rather than assuming one successful preview validates the
           collection. The browser workflow is most useful when that individual

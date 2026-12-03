@@ -52,7 +52,7 @@ export const svgOptimizationFaqs: readonly {
   {
     question: "Is this free to use?",
     answer:
-      "Yes. No account, no upload, no per-file limit beyond what your browser can hold. The switches, the preview, the copy formats and downloading each result are free.",
+      "Yes. No account, no upload, no per-file limit beyond what your browser can hold. The switches, the preview, the copy formats, downloading each result and the .zip download are free.",
   },
 ];
 

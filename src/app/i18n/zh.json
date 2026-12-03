@@ -5,6 +5,7 @@
     "drag": "拖拽 SVG 文件到这里或点击上传",
     "optimize": "优化",
     "download": "下载",
+    "download_all_zip": "全部下载为 .zip",
     "copy": "复制",
     "preview": "预览",
     "operation": "操作",

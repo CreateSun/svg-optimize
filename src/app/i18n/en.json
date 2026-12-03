@@ -5,6 +5,7 @@
     "drag": "Drag and drop SVG files here or click to upload",
     "optimize": "Optimize",
     "download": "Download",
+    "download_all_zip": "Download all as .zip",
     "preview": "Preview",
     "operation": "Operation",
     "copy": "Copy",

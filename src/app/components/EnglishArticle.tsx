@@ -14,7 +14,7 @@ export const englishFaqs: readonly EnglishFaq[] = [
   {
     question: "Can I optimize multiple SVG files at once?",
     answer:
-      "Yes. Select or drop several SVG files together to optimize svg assets with the same checkbox settings. Each file gets its own preview and output controls. Copy or download each result individually, and consider smaller batches if your browser becomes slow.",
+      "Yes. Select or drop several SVG files together to optimize svg assets with the same checkbox settings. Each file gets its own preview and output controls. Copy or download each result individually, or use “Download all as .zip” to save every result in one archive. Consider smaller batches if your browser becomes slow.",
   },
   {
     question: "How is this different from the SVGO CLI?",
@@ -198,7 +198,7 @@ export function EnglishArticle() {
             review the relevant switches before keeping the result.
           </li>
           <li>
-            Copy the optimized markup or download each file. The copy controls
+            Copy the optimized markup or download each file, or all of them as one .zip when you have several. The copy controls
             also offer Base64 and CSS/data-URI formats for embedding. Choose the
             format your destination expects, then check the asset in that context.
           </li>

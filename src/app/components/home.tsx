@@ -309,6 +309,28 @@ export function HomePage({
     [results]
   );
 
+  // 全部打成一个 ZIP 下载。fflate 在点击时才加载。
+  const handleDownloadAll = useCallback(async () => {
+    if (!results.length) return;
+    try {
+      const { buildZip } = await import("../lib/zip");
+      const blob = await buildZip(
+        results.map((r) => ({ filename: r.filename, svg: r.optimizeSvg }))
+      );
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `svg-optimize-${results.length}-files.zip`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      console.error(e);
+      setError("zip failed");
+    }
+  }, [results]);
+
   const handleDelete = useCallback((id: string) => {
     setSvgFiles((files) => files.filter((f) => f.id !== id));
   }, []);
@@ -393,6 +415,7 @@ export function HomePage({
                     results={results}
                     onCopy={handleCopy}
                     onDownload={handleDownload}
+                    onDownloadAll={handleDownloadAll}
                     onDelete={handleDelete}
                     t={t}
                   />
