@@ -1,0 +1,43 @@
+src/app/components/home.tsx
+  s_ad014eeb457e32::t_55295b9c5c9a5f 312-333,418
+src/app/lib/zip.ts
+  s_ad014eeb457e32::t_f5e9d45bf4f04f 1-49
+package.json
+  s_ad014eeb457e32::t_9382e5a1068200 25
+src/app/components/ZhArticle.tsx
+  s_ad014eeb457e32::t_aa9143ff653b35 17,52,92
+src/app/components/SvgoArticle.tsx
+  s_ad014eeb457e32::t_aa9143ff653b35 124,208
+pnpm-lock.yaml
+  s_ad014eeb457e32::t_d954aef9322586 35-37
+src/app/components/EnglishArticle.tsx
+  s_ad014eeb457e32::t_48125e2ef4511f 17
+  s_ad014eeb457e32::t_aa9143ff653b35 201
+src/app/i18n/zh.json
+  s_ad014eeb457e32::t_55295b9c5c9a5f 8
+src/app/components/CompressorArticle.tsx
+  s_ad014eeb457e32::t_aa9143ff653b35 61-71
+  s_ad014eeb457e32::t_48125e2ef4511f 10
+src/app/components/PreviewTable.tsx
+  s_ad014eeb457e32::t_55295b9c5c9a5f 16,25,34-44
+src/app/i18n/en.json
+  s_ad014eeb457e32::t_55295b9c5c9a5f 8
+src/app/components/SvgOptimizationArticle.tsx
+  s_ad014eeb457e32::t_aa9143ff653b35 55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "4704105cf93e3f678b036f523332558f1ed877dc",
+  "prompts": {},
+  "sessions": {
+    "s_ad014eeb457e32": {
+      "agent_id": {
+        "tool": "kiro-desktop",
+        "id": "sess_7c6b710e-3eac-405e-a135-eb03ec889408",
+        "model": "claude-sonnet-5.5"
+      },
+      "human_author": "yucui <yucui@trip.com>"
+    }
+  }
+}
