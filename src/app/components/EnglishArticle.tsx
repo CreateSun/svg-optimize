@@ -37,7 +37,7 @@ export const englishFaqs: readonly EnglishFaq[] = [
       "Turning a plugin off recomputes output from the file kept in the current session. This is not an undo history. Reset switches every plugin off rather than restoring defaults. Processing also strips empty style and defs tags, so the output is not guaranteed to be byte-identical to your input.",
   },
   {
-    question: "How does SVG optimization differ from PNG or JPEG compression?",
+    question: "How is optimizing an SVG different from PNG or JPEG compression?",
     answer:
       "SVG describes shapes and styling as text, so optimization edits that structure and its numbers. PNG and JPEG encode pixel images and use different compression methods. Embedded raster images can dominate an SVG's size; this tool does not recompress those pixels as a dedicated raster encoder would.",
   },

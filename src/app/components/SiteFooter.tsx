@@ -45,6 +45,12 @@ export function SiteFooter({ lang }: { lang: "en" | "zh" }) {
             {lang === "zh" ? "NaN 路径检查" : "NaN in Paths"}
           </Link>
           <Link
+            href="/svg-optimization"
+            className="text-blue-600 hover:text-gray-700"
+          >
+            {lang === "zh" ? "SVG 优化实测" : "SVG Optimization"}
+          </Link>
+          <Link
             href="/svg-compressor"
             className="text-blue-600 hover:text-gray-700"
           >
