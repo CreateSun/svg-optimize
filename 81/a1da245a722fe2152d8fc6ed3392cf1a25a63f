@@ -1,0 +1,19 @@
+src/app/sitemap-dates.json
+  s_bd811aa3c11f14::t_b969a6b72083ed 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "81a1da245a722fe2152d8fc6ed3392cf1a25a63f",
+  "prompts": {},
+  "sessions": {
+    "s_bd811aa3c11f14": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7e23567b-a2ec-4b0d-8360-f7793f5ef46a",
+        "model": "kiro/claude-opus-5.5"
+      },
+      "human_author": "yucui <yucui@trip.com>"
+    }
+  }
+}
