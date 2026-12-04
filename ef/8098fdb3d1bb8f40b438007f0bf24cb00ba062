@@ -1,0 +1,21 @@
+src/app/components/SiteFooter.tsx
+  s_bd811aa3c11f14::t_9e48d2b06fac95 48-52
+src/app/components/EnglishArticle.tsx
+  s_bd811aa3c11f14::t_9e48d2b06fac95 40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "ef8098fdb3d1bb8f40b438007f0bf24cb00ba062",
+  "prompts": {},
+  "sessions": {
+    "s_bd811aa3c11f14": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7e23567b-a2ec-4b0d-8360-f7793f5ef46a",
+        "model": "kiro/claude-opus-5.5"
+      },
+      "human_author": "yucui <yucui@trip.com>"
+    }
+  }
+}
