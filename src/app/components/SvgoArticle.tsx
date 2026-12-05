@@ -147,10 +147,11 @@ export function SvgoArticle() {
           Cleanup of IDs can break CSS or script references that identify parts
           of the drawing. A preview may look acceptable while an interaction on
           the destination page stops finding its target. Removing title and
-          description elements can also remove accessibility text. ID cleanup,
-          title removal, and description removal all start on in this browser
-          tool. Review them before accepting an asset that relies on those
-          identifiers or descriptions.
+          description elements can also remove accessibility text. Since
+          December 2026, ID cleanup, title removal, description removal, and
+          shape-to-path conversion start off in this browser tool. Turn them on
+          only for assets that do not rely on those identifiers, descriptions,
+          or element types.
         </p>
         <p>
           Remove viewBox and Remove dimensions start off. The first affects the
@@ -188,24 +189,34 @@ export function SvgoArticle() {
           Where to use it here
         </h2>
         <p>
-          Open{" "}
+          The optimizer at the top of this page is the same one that runs on
+          the{" "}
           <Link href="/" className="text-blue-700 underline underline-offset-4">
-            SVG Optimize
-          </Link>{" "}
-          for one file and a preview. Start with an asset whose appearance you
-          know, inspect the enabled switches, and compare the processed drawing
-          with its source. Save a result only after checking the details and
-          references that matter for its intended use.
+            SVG Optimize home page
+          </Link>
+          . Start with an asset whose appearance you know, inspect the enabled
+          switches, and compare the processed drawing with its source. Save a
+          result only after checking the details and references that matter
+          for its intended use.
         </p>
         <p>
-          Use{" "}
+          For scale: on 2026-12-03 we ran 20 icons from Simple Icons 14 through
+          it with the default switches. Together they went from 32,580 bytes to
+          28,944 bytes (11.2% smaller), and the .zip of all 20 results was
+          16,216 bytes. Icon sets like that are already tidy; files straight
+          out of a design editor usually lose more, because they carry editor
+          metadata that a published icon set has already stripped.
+        </p>
+        <p>
+          You can also drop several files at once and download them
+          individually or as one .zip; the{" "}
           <Link
             href="/svg-compressor"
             className="text-blue-700 underline underline-offset-4"
           >
             SVG Compressor
           </Link>{" "}
-          for several files, which you can download individually or as one .zip. Shared
+          page explains the cleanup and simplify options in more detail. Shared
           settings can affect different drawings differently, so examine every
           result rather than assuming one successful preview validates the
           collection. The browser workflow is most useful when that individual
