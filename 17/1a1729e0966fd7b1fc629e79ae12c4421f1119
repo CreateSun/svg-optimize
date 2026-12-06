@@ -1,0 +1,126 @@
+src/app/svg-viewbox/page.tsx
+  s_f8f9b0e18fa470::t_f1d53255f61b9e 2,57-58,65
+src/app/components/navLinks.ts
+  s_f8f9b0e18fa470::t_a3c2512cf2784a 1-20
+src/app/layout.tsx
+  s_f8f9b0e18fa470::t_a53a97d6e0587e 5-6,21
+src/app/i18n/en.json
+  s_f8f9b0e18fa470::t_139a7a5d3fc8a2 14-15,17,20,45-85
+src/app/components/SvgToPdfArticle.tsx
+  s_f8f9b0e18fa470::t_e5d8b100b6167f 52,70,124,143,167,217,239,269
+src/app/i18n/zh.json
+  s_f8f9b0e18fa470::t_139a7a5d3fc8a2 13-17,20,46-86
+src/app/components/SvgToPdfTool.tsx
+  s_f8f9b0e18fa470::t_48d18053e48439 154
+  s_f8f9b0e18fa470::t_1161e3b8fa4c4c 63
+  s_f8f9b0e18fa470::t_377ab613230816 168-169,172-179,202-203,209,216,221,236,245,253,264,266,268,280,282,293,297,310,314
+  s_f8f9b0e18fa470::t_0e80691a5403d4 14-15
+src/app/zh/privacy/page.tsx
+  s_f8f9b0e18fa470::t_b9da2cf03ec95a 3,67-68,147-148
+src/app/components/PreviewTable.tsx
+  s_f8f9b0e18fa470::t_f19c58eb6f8bfd 89
+  s_f8f9b0e18fa470::t_bdd12299d58d9e 104
+  s_f8f9b0e18fa470::t_5072674d0ec109 1-3,5,8,12-15,18-20,23-25,28,32-67,71,73-88,90-95,97-99,102-103,106,108-190,193-223
+src/app/components/SvgToIcoTool.tsx
+  s_f8f9b0e18fa470::t_377ab613230816 5-6,134-135,138-145,164-165,171,173,175,178,189,199,230,234,245,253,261,272-273,276
+  s_f8f9b0e18fa470::t_48d18053e48439 29,73
+src/app/svg-nan-path/page.tsx
+  s_f8f9b0e18fa470::t_f1d53255f61b9e 2,54-55,62
+src/app/components/SvgoArticle.tsx
+  s_f8f9b0e18fa470::t_e5d8b100b6167f 47,75,143,188,228
+src/app/svg-edit/page.tsx
+  s_f8f9b0e18fa470::t_3a4222f8e0dded 4-6,8-12,76-77,84
+src/app/components/NanArticle.tsx
+  s_f8f9b0e18fa470::t_e5d8b100b6167f 47,70,149,171,210,261,293
+src/app/components/SvgVsPngArticle.tsx
+  s_f8f9b0e18fa470::t_e5d8b100b6167f 46,113,132,178,197,227
+src/app/components/ErrorTip.tsx
+  s_f8f9b0e18fa470::t_272e85c724df27 1-3,5-8,12-20,22-44,47
+src/app/components/PageShell.tsx
+  s_f8f9b0e18fa470::t_1a806c13d16076 24
+  s_f8f9b0e18fa470::t_7c3d49668ac876 1-23,25-45
+src/app/components/SiteHeader.tsx
+  s_f8f9b0e18fa470::t_a3c2512cf2784a 8
+  s_f8f9b0e18fa470::t_85e825e2872e4f 29-33,48,108-111
+  s_f8f9b0e18fa470::t_c3d2ec767c4cf2 1-7,9-28,34-47,49-107,112-198
+src/app/components/SvgToBase64Article.tsx
+  s_f8f9b0e18fa470::t_e5d8b100b6167f 54,73,125,186,207,242,292,327
+src/app/components/UploadArea.tsx
+  s_f8f9b0e18fa470::t_2ec4f30384d8e3 3-4,7-9,13,15-19,21-41,44-79,81-82,84-87,90-92,94-133
+  s_f8f9b0e18fa470::t_c51edd107af363 93
+src/app/svg-to-ico/page.tsx
+  s_f8f9b0e18fa470::t_e5d8b100b6167f 52
+  s_f8f9b0e18fa470::t_f1d53255f61b9e 2,48-51,53,60
+src/app/components/SvgEditWorkspace.tsx
+  s_f8f9b0e18fa470::t_df3e6fc8b2b288 1342
+  s_f8f9b0e18fa470::t_3a4222f8e0dded 193,365,382,393,396,400,405,408-409,696,877,879-880,921,923-924,931,943,957,979,995,1347-1348,1354,1383,1387,1421,1437,1448,1450,1511,1524,1599,1601-1602,1622,1626,1636,1651,1672,1681,1691,1701,1718,1733,1735,1745,1758,1822
+src/app/components/DocumentHtml.tsx
+  s_f8f9b0e18fa470::t_a53a97d6e0587e 6-12,16
+src/app/components/CompressorArticle.tsx
+  s_f8f9b0e18fa470::t_e5d8b100b6167f 48,81,116,163,203
+src/app/globals.css
+  s_f8f9b0e18fa470::t_ec1532621dcc26 3-64,66-92,95-98,101-293,297-305
+  s_f8f9b0e18fa470::t_ac5d3d38aac7fe 65
+src/app/components/SvgToBase64Tool.tsx
+  s_f8f9b0e18fa470::t_0e80691a5403d4 10-11
+  s_f8f9b0e18fa470::t_48d18053e48439 107,177
+  s_f8f9b0e18fa470::t_377ab613230816 185-186,189-196,215-216,224,230,251,269,277,284,286,311
+src/app/components/ParamsPanel.tsx
+  s_f8f9b0e18fa470::t_1820e1d65e5597 54,58,62,64-87,145,155
+  s_f8f9b0e18fa470::t_ce397a8b1762c0 2-4,17,21-53,88-105,107-144,146-154,156-162,168
+  s_f8f9b0e18fa470::t_a05f621314901f 55-57,59-61,63
+src/app/components/EnglishArticle.tsx
+  s_f8f9b0e18fa470::t_e5d8b100b6167f 75,144,185,274,294,345
+src/app/svg-to-base64/page.tsx
+  s_f8f9b0e18fa470::t_f1d53255f61b9e 2,48-51,53,60
+  s_f8f9b0e18fa470::t_e5d8b100b6167f 52
+package.json
+  s_f8f9b0e18fa470::t_db6d9f04521552 26
+src/app/components/SiteFooter.tsx
+  s_f8f9b0e18fa470::t_a2934e312930a2 2,7,9-14,16-20,22-66,68-88
+  s_f8f9b0e18fa470::t_a3c2512cf2784a 3,5
+src/app/svg-vs-png/page.tsx
+  s_f8f9b0e18fa470::t_f1d53255f61b9e 2,57-58,65
+src/app/lib/track.ts
+  s_f8f9b0e18fa470::t_a53a97d6e0587e 1-27
+src/app/components/SvgToIcoArticle.tsx
+  s_f8f9b0e18fa470::t_e5d8b100b6167f 52,68,90,135,154,188
+src/app/components/ZhArticle.tsx
+  s_f8f9b0e18fa470::t_e5d8b100b6167f 65,81,143,159,196
+src/app/svg-to-pdf/page.tsx
+  s_f8f9b0e18fa470::t_e5d8b100b6167f 52
+  s_f8f9b0e18fa470::t_f1d53255f61b9e 2,48-51,53,60
+src/app/what-is-svg/page.tsx
+  s_f8f9b0e18fa470::t_f1d53255f61b9e 2,57-58,65
+src/app/components/SvgOptimizationArticle.tsx
+  s_f8f9b0e18fa470::t_e5d8b100b6167f 63,83,153,192,229,267
+src/app/components/WhatIsSvgArticle.tsx
+  s_f8f9b0e18fa470::t_e5d8b100b6167f 45,68,108,170,197,223
+src/app/components/optimizerPlugins.ts
+  s_f8f9b0e18fa470::t_6c17dff41e25e9 1-62
+src/app/components/home.tsx
+  s_f8f9b0e18fa470::t_4c34fdccf65c98 2,4-5,8-11,15,17,39,60-66,69-106,119-120,122,126,128-129,133-139,148,167-172,174,179,181,196,199-209,214,218-220,227,234-286,310-321,325,327-328,331,334,337-340,342-350,352,355-365,370-371,373,381-383,386,388,394-425,427-431,433-450,452-514,517-518,522,525-527,529-536,538-554,556-557,560,562,566-585,589-590
+  s_f8f9b0e18fa470::t_ae4872f37e948c 123,173,287,290-291,294-302,307,324,326,329-330
+src/app/components/SvgViewBoxArticle.tsx
+  s_f8f9b0e18fa470::t_e5d8b100b6167f 46,113,132,161,192,210
+src/app/components/BrandMark.tsx
+  s_f8f9b0e18fa470::t_369a5d191ce9ff 1-18
+src/app/privacy/page.tsx
+  s_f8f9b0e18fa470::t_b9da2cf03ec95a 3,13-14,124-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "171a1729e0966fd7b1fc629e79ae12c4421f1119",
+  "prompts": {},
+  "sessions": {
+    "s_f8f9b0e18fa470": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b4327e0b-5864-4bda-a63f-b10d3fa68809",
+        "model": "kiro/claude-opus-5.5"
+      },
+      "human_author": "yucui <yucui@trip.com>"
+    }
+  }
+}
