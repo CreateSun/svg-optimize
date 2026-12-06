@@ -1,149 +1,122 @@
 import { Metadata } from "next";
-import Link from "next/link";
 import { PageShell } from "../../components/PageShell";
-
-const I18N = {
-  title: "隐私政策",
-  description:
-    "了解 SVG-Optimize 如何保护您的隐私。我们不收集或存储您的数据，所有处理都在您的浏览器中进行。",
-  lastUpdate: "2024年6月12日",
-  content: {
-    introduction: {
-      title: "引言",
-      description:
-        "欢迎使用 SVG-Optimize！我们致力于保护您的隐私。本隐私政策旨在说明我们处理信息的原则。您的信任对我们至关重要，我们承诺在运营中保持透明。",
-    },
-    principle: {
-      title: "核心原则：我们不收集您的数据",
-      description:
-        "我们的服务以隐私为核心而设计。我们不会收集、存储、记录或分享您所处理文件中的任何个人信息或数据。",
-    },
-    howToProcess: {
-      title: "您的文件如何被处理",
-      description:
-        "所有处理都在您的本地浏览器中完成。当您上传 SVG 文件进行优化时，文件不会被发送到我们的服务器。整个优化过程均在您自己的计算机上，通过在浏览器中运行的 JavaScript 来执行。您的文件永远不会离开您的设备，这确保了您对数据的完全隐私和控制。",
-    },
-    informationWeDoNotCollect: {
-      title: "我们不收集的信息",
-      description: `为明确起见，我们不收集以下任何信息：`,
-      list: [
-        "您的姓名、电子邮件地址或任何其他个人身份信息。",
-        "您 SVG 文件的内容或其中的任何数据。",
-        "IP 地址或任何关于您设备或位置的信息。",
-      ],
-    },
-    cookiesAndLocalStorage: {
-      title: "Cookies 和本地存储",
-      description:
-        "SVG-Optimize 使用您浏览器的本地存储来保存您的配置设置（例如您偏好的 SVGO 插件选项），以便在您下次访问时记住您的选择，从而改善用户体验。这些信息仅存储在您的计算机上，我们无法访问。我们不使用 Cookies 进行追踪或分析。",
-    },
-    thirdPartyAnalysis: {
-      title: "第三方分析",
-      description:
-        "我们不使用任何第三方分析服务（如 Google Analytics）。我们无意追踪您在本网站上的任何活动。",
-    },
-    privacyPolicyChanges: {
-      title: "隐私政策的变更",
-      description:
-        "我们可能会不时更新本隐私政策。任何变更都将在此页面上发布，并附上更新的修订日期。我们鼓励您定期查看本政策，以了解我们如何保护您的隐私。",
-    },
-    contactUs: {
-      title: "联系我们",
-      description:
-        "如果您对本隐私政策有任何疑问，请随时通过 svgoptimizeoffice@gmail.com 与我们联系。",
-    },
-  },
-};
 
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
   title: "隐私政策",
   description:
-    "了解 SVG-Optimize 如何保护您的隐私。我们不收集或存储您的数据，所有处理都在您的浏览器中进行。",
+    "你的 SVG 文件在浏览器里处理，不会上传。本页列出网站实际收集的信息：pvuv.ai 的匿名使用统计，以及 Google AdSense 的广告 Cookie。",
 };
+
+// 与 /privacy 保持一致，改一处同步改另一处。
+const UPDATED = "2026 年 12 月 7 日";
+
+const H2 = "text-2xl font-semibold tracking-tight text-gray-900";
 
 export default function Privacy() {
   return (
-    <PageShell title={I18N.title} lang="zh">
-      <div className="doc space-y-6">
-      <p className="mb-4">最后更新于: {I18N.lastUpdate}</p>
-
-      <div className="space-y-6">
-        <section>
-          <h2 className="text-2xl font-semibold mb-2">
-            {I18N.content.introduction.title}
-          </h2>
-          <p>{I18N.content.introduction.description}</p>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-semibold mb-2">
-            {I18N.content.principle.title}
-          </h2>
-          <p>{I18N.content.principle.description}</p>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-semibold mb-2">
-            {I18N.content.howToProcess.title}
-          </h2>
-          <p>{I18N.content.howToProcess.description}</p>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-semibold mb-2">
-            {I18N.content.informationWeDoNotCollect.title}
-          </h2>
-          <p>{I18N.content.informationWeDoNotCollect.description}</p>
-          <ul className="list-disc list-inside ml-4 mt-2">
-            {I18N.content.informationWeDoNotCollect.list.map((item, index) => (
-              <li key={index}>{item}</li>
-            ))}
+    <PageShell title="隐私政策" lang="zh" lede={`最后更新：${UPDATED}`}>
+      <div className="doc space-y-10">
+        <section className="space-y-3">
+          <h2 className={H2}>概要</h2>
+          <ul className="list-disc space-y-2 pl-6">
+            <li>
+              <strong>文件留在你的设备上。</strong>本站所有工具都在浏览器里用 JavaScript
+              读取、优化和转换 SVG，文件内容不会发送到我们的服务器，也不会发给任何第三方。
+            </li>
+            <li>
+              <strong>我们会统计访问和工具使用情况。</strong>统计服务 pvuv.ai
+              记录浏览了哪些页面、用了哪些工具按钮，并使用一个随机访客 ID。它拿不到你的文件。
+            </li>
+            <li>
+              <strong>网站有广告。</strong>Google AdSense 可能设置 Cookie 来展示和统计广告。
+            </li>
+            <li>我们不要求填写姓名或邮箱，也没有账号体系。</li>
           </ul>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold mb-2">
-            {I18N.content.cookiesAndLocalStorage.title}
-          </h2>
-          <p>{I18N.content.cookiesAndLocalStorage.description}</p>
+        <section className="space-y-3">
+          <h2 className={H2}>文件如何处理</h2>
+          <p>
+            拖入、选择或粘贴 SVG 后，文件由浏览器读取，在你的电脑上完成处理。优化后的文件、ZIP、ICO、PDF 或 Data
+            URI 都在同一个标签页里生成，再由你下载或复制。我们看不到文件本身、文件名或其中的内容。
+          </p>
+          <p>页面本身仍会从我们的服务器和下列服务加载脚本，所以使用网站会产生网络请求，但这些请求都不包含你的文件。</p>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold mb-2">
-            {I18N.content.thirdPartyAnalysis.title}
-          </h2>
-          <p>{I18N.content.thirdPartyAnalysis.description}</p>
+        <section className="space-y-3">
+          <h2 className={H2}>使用统计（pvuv.ai）</h2>
+          <p>我们用 pvuv.ai 了解有多少人访问、工具是否好用。它收集：</p>
+          <ul className="list-disc space-y-2 pl-6">
+            <li>浏览的页面、来源页面、停留时间和滚动深度；</li>
+            <li>
+              工具操作事件，例如「添加文件」「优化完成」「修改设置」「复制」「下载」，附带数量和体积节省比例，但不包含文件名或文件内容；
+            </li>
+            <li>浏览器类型、屏幕尺寸、语言、时区等技术信息，以及脚本错误和页面加载耗时；</li>
+            <li>保存在第一方 Cookie 和浏览器本地存储里的随机访客 ID，用来把重复访问算作同一位访客。</li>
+          </ul>
+          <p>
+            和所有网络服务一样，pvuv.ai 在接收数据时会获得你的 IP 地址。我们只看汇总后的统计，用来决定接下来修什么、做什么，不会出售这些数据。
+          </p>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold mb-2">
-            {I18N.content.privacyPolicyChanges.title}
-          </h2>
-          <p>{I18N.content.privacyPolicyChanges.description}</p>
+        <section className="space-y-3">
+          <h2 className={H2}>广告（Google AdSense）</h2>
+          <p>
+            本站页面会加载 Google AdSense。Google 及其合作伙伴可能使用 Cookie
+            等技术展示广告、控制同一广告的展示频率并统计效果，其中包括根据你访问本站和其他网站的情况投放的广告。你可以在{" "}
+            <a href="https://adssettings.google.com" target="_blank" rel="noopener" className="link">
+              adssettings.google.com
+            </a>{" "}
+            关闭个性化广告，并在{" "}
+            <a
+              href="https://policies.google.com/technologies/partner-sites"
+              target="_blank"
+              rel="noopener"
+              className="link"
+            >
+              policies.google.com/technologies/partner-sites
+            </a>{" "}
+            查看 Google 如何使用这些数据。
+          </p>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold mb-2">
-            {I18N.content.contactUs.title}
-          </h2>
-          <p>{I18N.content.contactUs.description}</p>
+        <section className="space-y-3">
+          <h2 className={H2}>Cookie 与本地存储</h2>
+          <ul className="list-disc space-y-2 pl-6">
+            <li>
+              <strong>pvuv.ai</strong>：访客 ID Cookie，以及本地存储里的同一个 ID，见上文。
+            </li>
+            <li>
+              <strong>Google AdSense</strong>：Google 设置的广告 Cookie。
+            </li>
+            <li>
+              <strong>SVG 编辑器</strong>：在浏览器本地存储里保留最近导入的几个文件，方便再次打开，不会离开你的设备。
+            </li>
+          </ul>
+          <p>你可以随时在浏览器设置里删除本站的 Cookie 和站点数据，或者直接屏蔽它们，工具照常可用。</p>
         </section>
 
-        <section className="text-center text-sm text-gray-500 py-4 pt-8 gap-4 flex justify-center">
-          <Link className="text-blue-600 hover:text-gray-700" href="/">
-            Home
-          </Link>
-          <Link
-            className="text-blue-600 hover:text-gray-700"
-            href="/zh/privacy"
-          >
-            {I18N.title}
-          </Link>
-          <span className="text-gray-500">|</span>
-          <span className="text-gray-500">© 2025 SVG Optimizer</span>
+        <section className="space-y-3">
+          <h2 className={H2}>托管</h2>
+          <p>本站由 Cloudflare 提供托管。和所有托管服务一样，Cloudflare 会处理 IP 地址等请求信息，用于返回页面和防御滥用。</p>
         </section>
-      </div>
+
+        <section className="space-y-3">
+          <h2 className={H2}>政策变更</h2>
+          <p>新增或移除会处理访客数据的服务时，我们会更新本页和顶部的日期。</p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className={H2}>联系我们</h2>
+          <p>
+            对本政策有疑问，请发邮件至{" "}
+            <a href="mailto:svgoptimizeoffice@gmail.com" className="link">
+              svgoptimizeoffice@gmail.com
+            </a>
+            。
+          </p>
+        </section>
       </div>
     </PageShell>
   );

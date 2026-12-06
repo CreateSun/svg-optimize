@@ -1,126 +1,146 @@
 import { Metadata } from "next";
-import Link from "next/link";
 import { PageShell } from "../components/PageShell";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Understand how we protect your privacy at SVG-Optimize. We do not collect or store your data. All processing happens in your browser.",
+    "Your SVG files are processed in your browser and never uploaded. This page lists what the site does collect: anonymous usage statistics through pvuv.ai and advertising cookies from Google AdSense.",
+  alternates: { canonical: "https://svg-optimize.com/privacy" },
 };
+
+// 写之前核对过代码和 pvuv 脚本（2026-12-07）。改动统计 / 广告 / 本地存储时同步改这里和 /zh/privacy。
+const UPDATED = "December 7, 2026";
 
 export default function Privacy() {
   return (
-    <PageShell title={"Privacy Policy"} lang="en">
-      <div className="doc space-y-6">
-      <p className="mb-4">Last updated: August 20, 2024</p>
-
-      <div className="space-y-6">
-        <section>
-          <h2 className="text-2xl font-semibold mb-2">Introduction</h2>
-          <p>
-            Welcome to SVG-Optimize! We are committed to protecting your
-            privacy. This Privacy Policy explains our principles regarding the
-            information we handle. Your trust is important to us, and we are
-            dedicated to being transparent about how we operate.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-semibold mb-2">
-            The Core Principle: We Don&apos;t Collect Your Data
-          </h2>
-          <p>
-            Our service is designed with privacy at its core. We do not collect,
-            store, log, or share any personal information or data from the files
-            you process.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-semibold mb-2">
-            How Your Files Are Processed
-          </h2>
-          <p>
-            <strong>All processing happens locally in your browser.</strong>{" "}
-            When you upload an SVG file for optimization, it is not sent to our
-            servers. The entire optimization process is performed on your own
-            computer using JavaScript that runs in your web browser. Your files
-            never leave your device, ensuring complete privacy and control over
-            your data.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-semibold mb-2">
-            Information We Do Not Collect
-          </h2>
-          <p>To be perfectly clear, we do not collect:</p>
-          <ul className="list-disc list-inside ml-4 mt-2">
+    <PageShell title="Privacy Policy" lang="en" lede={`Last updated: ${UPDATED}`}>
+      <div className="doc space-y-10">
+        <section className="space-y-3">
+          <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Summary</h2>
+          <ul className="list-disc space-y-2 pl-6">
             <li>
-              Your name, email address, or any other personal identifiers.
+              <strong>Your files stay on your device.</strong> Every tool on this site reads, optimizes and converts
+              SVG files with JavaScript in your browser. File contents are never sent to our servers or to anyone
+              else.
             </li>
-            <li>The content of your SVG files or any data within them.</li>
             <li>
-              IP addresses or any information about your device or location.
+              <strong>We count visits and tool usage.</strong> An analytics service, pvuv.ai, records which pages are
+              viewed and which tool buttons are used, with a random visitor ID. It does not receive your files.
             </li>
+            <li>
+              <strong>The site shows ads.</strong> Google AdSense may set cookies to show and measure ads.
+            </li>
+            <li>We do not ask for your name or email, and there are no accounts.</li>
           </ul>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold mb-2">
-            Cookies and Local Storage
-          </h2>
+        <section className="space-y-3">
+          <h2 className="text-2xl font-semibold tracking-tight text-gray-900">How your files are processed</h2>
           <p>
-            SVG-Optimize uses your browser&apos;s local storage to save your
-            configuration settings (like your preferred SVGO plugin options).
-            This is to enhance your user experience by remembering your choices
-            for your next visit. This information is stored only on your
-            computer and is not accessible to us. We do not use cookies for
-            tracking or analytics.
+            When you drop, choose or paste an SVG, the file is read by your browser and processed on your computer.
+            The optimized file, ZIP, ICO, PDF or data URI is generated in the same tab and downloaded or copied from
+            there. We never see the file, its name or its contents.
+          </p>
+          <p>
+            The page itself still loads scripts from our server and from the services below, so using the site does
+            make network requests. None of them carry your files.
           </p>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold mb-2">Third-Party Analytics</h2>
+        <section className="space-y-3">
+          <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Usage statistics (pvuv.ai)</h2>
           <p>
-            We do not use any third-party analytics services like Google
-            Analytics. We have no interest in tracking your activity on our
-            site.
+            We use pvuv.ai to understand how many people visit and whether the tools work for them. It collects:
+          </p>
+          <ul className="list-disc space-y-2 pl-6">
+            <li>pages viewed, the referring page, time on page and how far you scroll;</li>
+            <li>
+              tool events such as &ldquo;file added&rdquo;, &ldquo;optimization finished&rdquo;, &ldquo;setting
+              changed&rdquo;, &ldquo;copied&rdquo; and &ldquo;downloaded&rdquo;, with counts and size savings, but
+              never file names or contents;
+            </li>
+            <li>
+              technical details such as browser type, screen size, language and time zone, plus script errors and
+              page load times;
+            </li>
+            <li>
+              a random visitor ID stored in a first-party cookie and in your browser&apos;s local storage, so repeat
+              visits are counted once.
+            </li>
+          </ul>
+          <p>
+            Like any web server, pvuv.ai receives your IP address when the script sends data. We use these statistics
+            only in aggregate, to decide what to fix and build next. We do not sell them.
           </p>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold mb-2">
-            Changes to This Privacy Policy
-          </h2>
+        <section className="space-y-3">
+          <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Advertising (Google AdSense)</h2>
           <p>
-            We may update this Privacy Policy from time to time. Any changes
-            will be posted on this page with an updated revision date. We
-            encourage you to review this policy periodically to stay informed
-            about how we are protecting your privacy.
+            Pages on this site load Google AdSense. Google and its partners may use cookies and similar technologies
+            to show ads, limit how often you see them and measure their performance, including ads based on your
+            visits to this and other sites. You can turn off personalized ads at{" "}
+            <a href="https://adssettings.google.com" target="_blank" rel="noopener" className="link">
+              adssettings.google.com
+            </a>{" "}
+            and read how Google uses data at{" "}
+            <a
+              href="https://policies.google.com/technologies/partner-sites"
+              target="_blank"
+              rel="noopener"
+              className="link"
+            >
+              policies.google.com/technologies/partner-sites
+            </a>
+            .
           </p>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold mb-2">Contact Us</h2>
+        <section className="space-y-3">
+          <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Cookies and local storage</h2>
+          <ul className="list-disc space-y-2 pl-6">
+            <li>
+              <strong>pvuv.ai</strong>: a visitor ID cookie and the same ID in local storage, as described above.
+            </li>
+            <li>
+              <strong>Google AdSense</strong>: advertising cookies set by Google.
+            </li>
+            <li>
+              <strong>SVG Editor</strong>: the editor keeps a short list of your recent imports in your
+              browser&apos;s local storage so you can reopen them. It never leaves your device.
+            </li>
+          </ul>
           <p>
-            If you have any questions about this Privacy Policy, please feel
-            free to contact us at svgoptimizeoffice@gmail.com (please replace
-            with a real contact email if available).
+            You can delete cookies and site data in your browser settings at any time, and block them for this site.
+            The tools keep working without them.
           </p>
         </section>
 
-        <section className="text-center text-sm text-gray-500 py-4 pt-8 gap-4 flex justify-center">
-          <Link href="/" className="text-blue-600 hover:text-gray-700">
-            Home
-          </Link>
-          <Link href="/privacy" className="text-blue-600 hover:text-gray-700">
-            Privacy Policy
-          </Link>
-          <span className="text-gray-500">|</span>
-          <span className="text-gray-500">© 2025 SVG Optimizer</span>
+        <section className="space-y-3">
+          <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Hosting</h2>
+          <p>
+            The site is served by Cloudflare. Like any host, Cloudflare processes request data such as your IP
+            address to deliver pages and protect the site from abuse.
+          </p>
         </section>
-      </div>
+
+        <section className="space-y-3">
+          <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Changes to this policy</h2>
+          <p>
+            When we add or remove a service that handles visitor data, we update this page and the date at the top.
+          </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Contact</h2>
+          <p>
+            Questions about this policy:{" "}
+            <a href="mailto:svgoptimizeoffice@gmail.com" className="link">
+              svgoptimizeoffice@gmail.com
+            </a>
+            .
+          </p>
+        </section>
       </div>
     </PageShell>
   );
