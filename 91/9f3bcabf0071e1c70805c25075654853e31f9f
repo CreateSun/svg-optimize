@@ -1,0 +1,21 @@
+src/app/privacy/page.tsx
+  s_f8f9b0e18fa470::t_d04058dc130ca8 7-8,11-13,16-35,37-38,40-42,45-46,50-51,53,55-56,58-60,63-68,71-74,77-78,80-95,99-112,114-115,119-120,122-123,127-128,130,134-142
+src/app/zh/privacy/page.tsx
+  s_f8f9b0e18fa470::t_9ba7d19a3bb493 8,11-12,14,16-35,38-44,47-56,58-60,63-81,84-97,100-102,105-107,110-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "919f3bcabf0071e1c70805c25075654853e31f9f",
+  "prompts": {},
+  "sessions": {
+    "s_f8f9b0e18fa470": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b4327e0b-5864-4bda-a63f-b10d3fa68809",
+        "model": "kiro/claude-opus-5.5"
+      },
+      "human_author": "yucui <yucui@trip.com>"
+    }
+  }
+}
