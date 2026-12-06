@@ -1,0 +1,40 @@
+src/app/sitemap.ts
+  s_d1411287d75208::t_b7fd692d7a04f1 36
+src/app/components/SvgToBase64Article.tsx
+  s_d1411287d75208::t_6807963dac6614 1-337
+public/llms.txt
+  s_d1411287d75208::t_b7fd692d7a04f1 45-46
+src/app/components/SvgToBase64Tool.tsx
+  s_d1411287d75208::t_785158f00f8b08 1-79,81-135,137,139-143,147-312
+  s_d1411287d75208::t_6648c83a708acc 80,136,138,144-146
+src/app/components/ZhArticle.tsx
+  s_d1411287d75208::t_61a05fb8633a2b 94-98
+scripts/gen-sitemap-dates.mjs
+  s_d1411287d75208::t_b7fd692d7a04f1 41-46
+src/app/lib/dataUri.ts
+  s_d1411287d75208::t_71f85d05e14d56 1-73
+src/app/components/CompressorArticle.tsx
+  s_d1411287d75208::t_61a05fb8633a2b 87-92
+src/app/svg-to-base64/page.tsx
+  s_d1411287d75208::t_b7fd692d7a04f1 1-77
+src/app/components/SiteFooter.tsx
+  s_d1411287d75208::t_b7fd692d7a04f1 72-76
+src/app/components/EnglishArticle.tsx
+  s_d1411287d75208::t_61a05fb8633a2b 204-211
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "fba8a4e6ac9998bb5f4ee8a0964695d5b41d67c9",
+  "prompts": {},
+  "sessions": {
+    "s_d1411287d75208": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7b1eb97a-b668-404c-ac70-3a121858ca22",
+        "model": "kiro/claude-opus-5.5"
+      },
+      "human_author": "yucui <yucui@trip.com>"
+    }
+  }
+}
