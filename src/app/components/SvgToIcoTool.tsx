@@ -2,6 +2,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { encodeIco, readIcoDirectory, type IcoFormat } from "../lib/ico";
 import { prepareSvg, rasterize, type PreparedSvg } from "../lib/rasterize";
+import { UploadCloud } from "lucide-react";
+import { track } from "../lib/track";
 
 const ALL_SIZES = [16, 24, 32, 48, 64, 128, 256] as const;
 const PRESETS: { label: string; sizes: number[] }[] = [
@@ -24,6 +26,7 @@ function formatBytes(n: number) {
 
 function download(bytes: Uint8Array | Blob, filename: string, type: string) {
   const blob = bytes instanceof Blob ? bytes : new Blob([bytes as BlobPart], { type });
+  track("download", { page: "svg-to-ico", file: filename.split(".").pop() || "" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -67,6 +70,7 @@ export function SvgToIcoTool() {
         setError(`${file.name} is not an SVG file.`);
         return;
       }
+      track("upload", { page: "svg-to-ico", method: "file", count: 1 });
       file.text().then((t) => loadText(file.name, t));
     },
     [loadText]
@@ -127,10 +131,18 @@ export function SvgToIcoTool() {
   return (
     <div className="flex flex-col gap-6">
       <div
-        className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-8 text-center transition ${
-          dragging ? "border-blue-500 bg-blue-50" : "border-gray-300 bg-gray-50 hover:border-blue-400"
+        className={`flex cursor-pointer flex-col items-center justify-center gap-2 min-h-[210px] rounded-[var(--radius-card)] border-[1.5px] border-dashed p-8 text-center transition-all duration-200 ${
+          dragging ? "border-blue-500 bg-blue-50/70 shadow-[0_0_0_4px_rgb(36_89_220/0.08)]" : "border-gray-300 bg-white hover:border-gray-400"
         }`}
         onClick={() => inputRef.current?.click()}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            inputRef.current?.click();
+          }
+        }}
         onDragOver={(e) => {
           e.preventDefault();
           setDragging(true);
@@ -149,20 +161,21 @@ export function SvgToIcoTool() {
           className="hidden"
           onChange={(e) => onFiles(e.target.files)}
         />
-        <p className="text-lg font-semibold text-gray-700">
+        <span className="mb-1 flex h-12 w-12 items-center justify-center rounded-2xl border border-gray-200 bg-gray-50 text-gray-700"><UploadCloud size={22} strokeWidth={1.6} aria-hidden /></span>
+        <p className="text-base font-semibold tracking-tight text-gray-900 sm:text-lg">
           {source ? `Loaded: ${source.name}.svg — drop another to replace` : "Drop an SVG here, click to choose, or paste SVG code"}
         </p>
         <p className="text-sm text-gray-500">Converted in your browser. The file is not uploaded.</p>
       </div>
 
-      {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+      {error && <p className="rounded-xl border border-red-100 bg-[var(--color-danger-soft)] px-4 py-3 text-sm text-[var(--color-danger)]" role="alert">{error}</p>}
 
-      <div className="grid gap-4 rounded-xl border border-gray-200 p-4 sm:grid-cols-2">
+      <div className="grid gap-4 card p-4 sm:p-5 sm:grid-cols-2">
         <div className="space-y-2">
-          <p className="font-semibold text-gray-800">Sizes in the .ico</p>
+          <p className="text-sm font-medium text-gray-900">Sizes in the .ico</p>
           <div className="flex flex-wrap gap-2">
             {ALL_SIZES.map((s) => (
-              <label key={s} className="flex items-center gap-1 rounded border px-2 py-1 text-sm">
+              <label key={s} className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-sm transition hover:border-gray-400">
                 <input type="checkbox" checked={sizes.includes(s)} onChange={() => toggleSize(s)} />
                 {s}
               </label>
@@ -173,7 +186,7 @@ export function SvgToIcoTool() {
               <button
                 key={p.label}
                 type="button"
-                className="rounded bg-gray-100 px-2 py-1 text-xs text-gray-700 hover:bg-gray-200"
+                className="btn btn-secondary btn-sm"
                 onClick={() => setSizes(p.sizes)}
               >
                 {p.label}
@@ -183,7 +196,7 @@ export function SvgToIcoTool() {
         </div>
         <div className="space-y-3 text-sm">
           <div>
-            <p className="font-semibold text-gray-800">Image format inside the .ico</p>
+            <p className="text-sm font-medium text-gray-900">Image format inside the .ico</p>
             <label className="flex items-center gap-2">
               <input type="radio" checked={format === "png"} onChange={() => setFormat("png")} />
               PNG for every size (smallest; right for favicons)
@@ -214,11 +227,11 @@ export function SvgToIcoTool() {
       </div>
 
       {rendered.length > 0 && ico && source && (
-        <div className="space-y-4 rounded-xl border border-gray-200 p-4">
+        <div className="space-y-4 card p-4 sm:p-5">
           <div className="flex flex-wrap items-end gap-6">
             {rendered.map((r) => (
               <figure key={r.size} className="flex flex-col items-center gap-1">
-                <div className="flex items-center justify-center rounded bg-[conic-gradient(#eee_25%,#fff_0_50%,#eee_0_75%,#fff_0)] bg-[length:12px_12px] p-1">
+                <div className="flex items-center justify-center checker rounded-lg border border-gray-200 p-1">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={r.dataUrl} width={r.size} height={r.size} alt={`${r.size}×${r.size} preview`} style={{ imageRendering: "pixelated" }} />
                 </div>
@@ -229,7 +242,7 @@ export function SvgToIcoTool() {
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
-              className="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700"
+              className="btn btn-primary"
               onClick={() => download(ico, `${source.name}.ico`, "image/x-icon")}
             >
               Download {source.name}.ico ({formatBytes(ico.length)})
@@ -237,7 +250,7 @@ export function SvgToIcoTool() {
             {touchIcon && (
               <button
                 type="button"
-                className="rounded-lg border border-gray-300 px-3 py-2 text-sm hover:bg-gray-50"
+                className="btn btn-secondary"
                 onClick={() => download(touchIcon, "apple-touch-icon.png", "image/png")}
               >
                 apple-touch-icon.png (180×180)
@@ -245,7 +258,7 @@ export function SvgToIcoTool() {
             )}
             <button
               type="button"
-              className="rounded-lg border border-gray-300 px-3 py-2 text-sm hover:bg-gray-50"
+              className="btn btn-secondary"
               onClick={() => download(new Blob([prepared?.markup ?? source.text], { type: "image/svg+xml" }), "icon.svg", "image/svg+xml")}
             >
               icon.svg
@@ -256,11 +269,11 @@ export function SvgToIcoTool() {
             {directory.map((d) => `${d.size}px ${d.isPng ? "PNG" : "BMP"} ${formatBytes(d.length)}`).join(" · ")}
           </p>
           <div>
-            <p className="pb-1 text-sm font-semibold text-gray-800">HTML for your &lt;head&gt;</p>
-            <pre className="overflow-x-auto rounded-lg bg-gray-900 p-3 text-xs text-gray-100">{snippet}</pre>
+            <p className="pb-1.5 text-sm font-medium text-gray-900">HTML for your &lt;head&gt;</p>
+            <pre className="overflow-x-auto rounded-xl bg-gray-900 p-4 font-mono text-xs leading-5 text-gray-100">{snippet}</pre>
             <button
               type="button"
-              className="mt-1 text-sm text-blue-700 underline"
+              className="btn btn-secondary btn-sm mt-2"
               onClick={() =>
                 navigator.clipboard?.writeText(snippet).then(() => {
                   setCopied(true);

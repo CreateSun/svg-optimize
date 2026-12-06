@@ -49,7 +49,7 @@ export function SvgToPdfArticle() {
   return (
     <article className="w-full min-w-0 max-w-4xl space-y-8 break-words text-left text-base leading-7 text-gray-800">
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">How to convert SVG to PDF</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">How to convert SVG to PDF</h2>
         <ol className="list-decimal space-y-2 pl-6">
           <li>Drop one or more SVG files into the box above, choose them from disk, or paste SVG code anywhere on the page.</li>
           <li>
@@ -67,7 +67,7 @@ export function SvgToPdfArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">Why keep the SVG as vectors in a PDF</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Why keep the SVG as vectors in a PDF</h2>
         <p>
           The shortcut most people take is to save the SVG as a PNG and place the PNG in a document. That fixes the
           resolution at the moment of export. A logo that looks fine on screen is soft on a poster, and a diagram
@@ -121,7 +121,7 @@ export function SvgToPdfArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">Merging several SVGs into one PDF</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Merging several SVGs into one PDF</h2>
         <p>
           Each SVG is placed on its own page and the pages are written into a single file. The fixed overhead is
           paid once, so merging is cheaper than converting separately: four of the drawings above came to 7,950
@@ -140,7 +140,7 @@ export function SvgToPdfArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">Page size, margins and scale</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Page size, margins and scale</h2>
         <p>
           Page sizes are the standard ones in points (1/72 inch): A4 is 595.28 × 841.89, US Letter 612 × 792, A3
           841.89 × 1190.55, A5 419.53 × 595.28 and US Legal 612 × 1008. Margins are in millimetres.
@@ -164,7 +164,7 @@ export function SvgToPdfArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">What does not convert: measured limits</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">What does not convert: measured limits</h2>
         <p>
           The conversion is done by svg2pdf.js and jsPDF, both MIT licensed. In our tests they handled paths, shapes,
           solid and gradient fills, strokes, <code>viewBox</code> scaling, millimetre units and text in the standard
@@ -214,7 +214,7 @@ export function SvgToPdfArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">What the page loads, and when</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">What the page loads, and when</h2>
         <p>
           The converter is two libraries, jsPDF and svg2pdf.js, about 520 KB of JavaScript before compression
           (roughly 160 KB over the wire). They are not part of the page you land on: the first-load JavaScript of
@@ -236,7 +236,7 @@ export function SvgToPdfArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">Common problems when converting SVG to PDF</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Common problems when converting SVG to PDF</h2>
         <ul className="list-disc space-y-2 pl-6">
           <li>
             <strong>The page is blank.</strong> The SVG may have no <code>viewBox</code> and a size in percent, or
@@ -266,7 +266,7 @@ export function SvgToPdfArticle() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-blue-700">Frequently asked questions</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Frequently asked questions</h2>
         {svgToPdfFaqs.map(({ question, answer }) => (
           <div key={question} className="space-y-2">
             <h3 className="text-lg font-semibold text-gray-900">{question}</h3>

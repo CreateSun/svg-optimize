@@ -43,7 +43,7 @@ export function SvgVsPngArticle() {
       </p>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           How the two files store an image
         </h2>
         <p>
@@ -110,7 +110,7 @@ export function SvgVsPngArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">Scaling</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Scaling</h2>
         <p>
           Vector shapes stay sharp when enlarged because the renderer draws
           their outlines again at the requested size. A symbol can move from a
@@ -129,7 +129,7 @@ export function SvgVsPngArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Which artwork fits which file
         </h2>
         <p>
@@ -175,7 +175,7 @@ export function SvgVsPngArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">File size</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">File size</h2>
         <p>
           Neither format has a guaranteed size advantage. A few geometric shapes
           can be described by a short SVG, while a complex trace can require a
@@ -194,7 +194,7 @@ export function SvgVsPngArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           What SVG Optimize does not do
         </h2>
         <p>
@@ -224,7 +224,7 @@ export function SvgVsPngArticle() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Frequently asked questions
         </h2>
         {svgVsPngFaqs.map(({ question, answer }) => (

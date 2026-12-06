@@ -51,7 +51,7 @@ export function SvgToBase64Article() {
   return (
     <article className="w-full min-w-0 max-w-4xl space-y-8 break-words text-left text-base leading-7 text-gray-800">
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">How to convert SVG to base64 or a data URI</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">How to convert SVG to base64 or a data URI</h2>
         <ol className="list-decimal space-y-2 pl-6">
           <li>Drop an SVG file into the box above, choose one from disk, or paste the SVG code into the text field.</li>
           <li>
@@ -70,7 +70,7 @@ export function SvgToBase64Article() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">Base64 vs URL-encoded: what we measured</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Base64 vs URL-encoded: what we measured</h2>
         <p>
           Most tutorials hand you a base64 string by default, and most converters only offer that. Because SVG is
           text, it does not need base64: the markup can go into the URI almost unchanged, with a handful of
@@ -122,7 +122,7 @@ export function SvgToBase64Article() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">After gzip the gap gets wider</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">After gzip the gap gets wider</h2>
         <p>
           A data URI rarely travels alone. It sits inside a CSS or HTML file, and that file is compressed on the way
           to the browser. So the number that matters is the compressed size of the stylesheet, not the length of the
@@ -183,7 +183,7 @@ export function SvgToBase64Article() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">When base64 is the right choice</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">When base64 is the right choice</h2>
         <p>
           URL encoding is cheap for ASCII and expensive for everything else. A Chinese, Japanese or Korean character
           is 3 bytes in UTF-8 and becomes 9 characters when percent-encoded; in base64 the same 3 bytes become 4
@@ -204,7 +204,7 @@ export function SvgToBase64Article() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">What the URL encoder changes, and why</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">What the URL encoder changes, and why</h2>
         <ul className="list-disc space-y-2 pl-6">
           <li>
             <strong>Escapes <code>%</code> and <code>#</code>.</strong> These two break images in practice. A raw{" "}
@@ -239,7 +239,7 @@ export function SvgToBase64Article() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">Optimize before you encode</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Optimize before you encode</h2>
         <p>
           Encoding multiplies whatever is in the file, including editor metadata, comments and over-precise
           coordinates. Running the same two sets through SVGO with this site&apos;s default settings first gave:
@@ -289,7 +289,7 @@ export function SvgToBase64Article() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">Using the data URI in CSS and HTML</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Using the data URI in CSS and HTML</h2>
         <pre className="overflow-x-auto rounded-lg bg-gray-900 p-3 text-xs text-gray-100">{`.icon-home {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' …%3E…%3C/svg%3E");
   background-size: contain;
@@ -324,7 +324,7 @@ export function SvgToBase64Article() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">FAQ</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">FAQ</h2>
         {svgToBase64Faqs.map(({ question, answer }) => (
           <div key={question} className="space-y-1">
             <h3 className="text-lg font-semibold text-gray-900">{question}</h3>

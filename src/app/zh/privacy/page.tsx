@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { PageShell } from "../../components/PageShell";
 
 const I18N = {
   title: "隐私政策",
@@ -63,8 +64,8 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <main className="container mx-auto px-4 py-8">
-      <h1 className="text-4xl font-bold mb-6">{I18N.title}</h1>
+    <PageShell title={I18N.title} lang="zh">
+      <div className="doc space-y-6">
       <p className="mb-4">最后更新于: {I18N.lastUpdate}</p>
 
       <div className="space-y-6">
@@ -143,6 +144,7 @@ export default function Privacy() {
           <span className="text-gray-500">© 2025 SVG Optimizer</span>
         </section>
       </div>
-    </main>
+      </div>
+    </PageShell>
   );
 }

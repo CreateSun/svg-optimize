@@ -60,7 +60,7 @@ export function SvgOptimizationArticle() {
   return (
     <article className="w-full min-w-0 max-w-4xl space-y-8 break-words text-left text-base leading-7 text-gray-800">
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Why your SVG file is bigger than it should be
         </h2>
         <p>
@@ -80,7 +80,7 @@ export function SvgOptimizationArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           How much smaller it actually gets
         </h2>
         <p>
@@ -150,7 +150,7 @@ export function SvgOptimizationArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Which parts of the file get changed
         </h2>
         <p>
@@ -189,7 +189,7 @@ export function SvgOptimizationArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Three ways an optimized SVG comes back broken
         </h2>
         <p>
@@ -226,7 +226,7 @@ export function SvgOptimizationArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           What optimizing will not fix
         </h2>
         <p>
@@ -264,7 +264,7 @@ export function SvgOptimizationArticle() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Frequently asked questions
         </h2>
         {svgOptimizationFaqs.map(({ question, answer }) => (

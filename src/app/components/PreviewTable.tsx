@@ -1,122 +1,225 @@
-import React from "react";
+"use client";
+import React, { useState } from "react";
+import { Check, Code2, Columns2, Copy, Download, Trash2, TriangleAlert } from "lucide-react";
 
-type SvgResult = {
+export type SvgResult = {
   id: string;
   filename: string;
+  originalSvg: string;
   optimizeSvg: string;
   base64SVG: string;
   encodeSVG: string;
-  optimizeRatio: string;
+  originalBytes: number;
+  optimizedBytes: number;
+  /** true when the optimizer failed or produced NaN and the original was kept */
+  keptOriginal: boolean;
 };
+
+export type CopyKind = "optimize" | "base64" | "encode";
+export type PreviewBg = "checker" | "light" | "dark";
 
 type PreviewTableProps = {
   results: SvgResult[];
-  onCopy: (id: string, type: "optimize" | "base64" | "encode") => void;
+  previewBg: PreviewBg;
+  copiedKey: string | null;
+  onCopy: (id: string, type: CopyKind) => void;
   onDownload: (id: string) => void;
-  onDownloadAll: () => void;
   onDelete: (id: string) => void;
+  onPanel: (panel: "compare" | "code") => void;
   t: (key: string) => string;
 };
 
-export default function PreviewTable({
-  results,
+export function formatBytes(n: number) {
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(n < 10240 ? 2 : 1)} KB`;
+  return `${(n / 1024 / 1024).toFixed(2)} MB`;
+}
+
+export function savedPct(before: number, after: number) {
+  if (!before) return 0;
+  return Math.round((1000 * (before - after)) / before) / 10;
+}
+
+function toDataUri(svg: string) {
+  try {
+    return "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svg)));
+  } catch {
+    return "";
+  }
+}
+
+function Preview({ svg, bg, className = "" }: { svg: string; bg: PreviewBg; className?: string }) {
+  const src = toDataUri(svg);
+  const bgClass = bg === "checker" ? "checker" : bg === "dark" ? "preview-dark" : "preview-light";
+  return (
+    <div className={`flex items-center justify-center overflow-hidden ${bgClass} ${className}`}>
+      {src && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt="" className="max-h-full max-w-full object-contain" draggable={false} />
+      )}
+    </div>
+  );
+}
+
+function ResultRow({
+  r,
+  previewBg,
+  copiedKey,
   onCopy,
   onDownload,
-  onDownloadAll,
   onDelete,
+  onPanel,
   t,
-}: PreviewTableProps) {
-  // 统一textarea样式
-  const textareaClass =
-    "w-full h-40 border rounded-lg p-3 text-xs font-mono resize-none bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-200 transition-all";
+}: Omit<PreviewTableProps, "results"> & { r: SvgResult }) {
+  const [panel, setPanel] = useState<"none" | "compare" | "code">("none");
+  const pct = savedPct(r.originalBytes, r.optimizedBytes);
+  const barWidth = r.originalBytes ? Math.max(2, (100 * r.optimizedBytes) / r.originalBytes) : 100;
+
+  const toggle = (p: "compare" | "code") => {
+    setPanel((cur) => {
+      const next = cur === p ? "none" : p;
+      if (next !== "none") onPanel(next);
+      return next;
+    });
+  };
+
+  const copyBtn = (kind: CopyKind, label: string) => {
+    const done = copiedKey === `${r.id}:${kind}`;
+    return (
+      <button type="button" className="btn btn-ghost btn-sm min-w-[6.75rem] justify-start" onClick={() => onCopy(r.id, kind)}>
+        {done ? <Check size={13} className="text-[var(--color-success)]" aria-hidden /> : <Copy size={13} aria-hidden />}
+        {done ? t("copied") : label}
+      </button>
+    );
+  };
+
   return (
-    <div className="overflow-x-scroll sm:w-[350px] md:w-full">
-      {results.length > 1 && (
-        <div className="mb-3 flex justify-end">
+    <li className="card animate-fade-up overflow-hidden">
+      <div className="flex flex-col gap-4 p-3 sm:flex-row sm:items-center sm:p-4">
+        <div className="flex min-w-0 flex-1 items-center gap-4">
           <button
             type="button"
-            className="bg-green-600 hover:bg-green-700 text-white rounded px-3 py-2 text-sm font-medium transition"
-            onClick={onDownloadAll}
+            onClick={() => toggle("compare")}
+            className="shrink-0 overflow-hidden rounded-[10px] border border-gray-200 transition hover:border-gray-400"
+            aria-label={`${t("compare")} ${r.filename}.svg`}
           >
-            {t("download_all_zip")} ({results.length})
+            <Preview svg={r.optimizeSvg} bg={previewBg} className="h-16 w-16 p-2" />
+          </button>
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <div className="flex items-center gap-2">
+              <p className="truncate text-sm font-medium text-gray-900" title={`${r.filename}.svg`}>
+                {r.filename}.svg
+              </p>
+              {r.keptOriginal ? (
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-[var(--color-warn)]">
+                  <TriangleAlert size={11} aria-hidden />
+                  {t("kept_original")}
+                </span>
+              ) : (
+                <span
+                  className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums ${
+                    pct > 0 ? "bg-[var(--color-success-soft)] text-[var(--color-success)]" : "bg-gray-100 text-gray-500"
+                  }`}
+                >
+                  {pct > 0 ? `−${pct}%` : `${pct}%`}
+                </span>
+              )}
+            </div>
+            <p className="font-mono text-xs tabular-nums text-gray-500">
+              {formatBytes(r.originalBytes)} <span className="text-gray-300">→</span>{" "}
+              <span className="text-gray-900">{formatBytes(r.optimizedBytes)}</span>
+            </p>
+            <div className="h-1 w-full max-w-[220px] overflow-hidden rounded-full bg-gray-100" aria-hidden>
+              <div
+                className="h-full rounded-full bg-gray-900 transition-[width] duration-500 ease-out"
+                style={{ width: `${Math.min(100, barWidth)}%` }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1 sm:justify-end">
+          <button
+            type="button"
+            className={`btn btn-ghost btn-sm ${panel === "compare" ? "bg-gray-100 text-gray-900" : ""}`}
+            onClick={() => toggle("compare")}
+            aria-expanded={panel === "compare"}
+          >
+            <Columns2 size={13} aria-hidden />
+            {t("compare")}
+          </button>
+          <button
+            type="button"
+            className={`btn btn-ghost btn-sm ${panel === "code" ? "bg-gray-100 text-gray-900" : ""}`}
+            onClick={() => toggle("code")}
+            aria-expanded={panel === "code"}
+          >
+            <Code2 size={13} aria-hidden />
+            {t("code")}
+          </button>
+          {copyBtn("optimize", t("copy_svg"))}
+          <button type="button" className="btn btn-primary btn-sm" onClick={() => onDownload(r.id)}>
+            <Download size={13} aria-hidden />
+            {t("download")}
+          </button>
+          <button
+            type="button"
+            className="btn btn-danger-ghost btn-sm btn-icon"
+            onClick={() => onDelete(r.id)}
+            aria-label={`${t("delete")} ${r.filename}.svg`}
+            title={t("delete")}
+          >
+            <Trash2 size={14} aria-hidden />
           </button>
         </div>
+      </div>
+
+      {panel === "compare" && (
+        <div className="grid grid-cols-2 gap-px border-t border-gray-100 bg-gray-100">
+          {[
+            { label: t("before"), svg: r.originalSvg, bytes: r.originalBytes },
+            { label: t("after"), svg: r.optimizeSvg, bytes: r.optimizedBytes },
+          ].map((side) => (
+            <figure key={side.label} className="bg-white">
+              <Preview svg={side.svg} bg={previewBg} className="h-56 p-6 sm:h-72" />
+              <figcaption className="flex items-center justify-between border-t border-gray-100 px-4 py-2 text-xs text-gray-500">
+                <span className="font-medium text-gray-900">{side.label}</span>
+                <span className="font-mono tabular-nums">{formatBytes(side.bytes)}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       )}
-      <table className="min-w-full bg-white rounded shadow text-sm border border-gray-100">
-        <thead>
-          <tr className="bg-gray-50">
-            <th className="p-2 font-semibold">{t("preview") ?? "预览"}</th>
-            <th className="p-2 font-semibold">{t("optimize")}</th>
-            <th className="p-2 font-semibold">{t("operation") ?? "操作"}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {results.length === 0 ? (
-            <tr>
-              <td colSpan={3} className="text-center text-gray-400 py-8">
-                {t("noResult") ?? "暂无结果"}
-              </td>
-            </tr>
-          ) : (
-            results.map((r) => (
-              <tr key={r.id} className="border-t align-top">
-                <td className="p-2 min-w-[100px] max-w-[140px] align-middle">
-                  <div className="w-24 h-24 flex items-center justify-center overflow-hidden border rounded-lg bg-white mx-auto my-2">
-                    <div
-                      className="w-full h-full flex items-center justify-center bg-gray-100 cursor-pointer"
-                      dangerouslySetInnerHTML={{ __html: r.optimizeSvg }}
-                    />
-                  </div>
-                </td>
-                <td className="p-2 min-w-[400px] align-top">
-                  <div className="mb-2 text-green-600 text-xs font-mono">
-                    {r.optimizeRatio}
-                  </div>
-                  <textarea
-                    className={textareaClass}
-                    readOnly
-                    value={r.optimizeSvg}
-                  />
-                </td>
-                <td className="p-2 align-top min-w-[120px]">
-                  <div className="flex flex-col gap-2 items-stretch">
-                    <button
-                      className="bg-blue-600 hover:bg-blue-700 text-white rounded px-3 py-2 text-sm font-medium transition"
-                      onClick={() => onCopy(r.id, "optimize")}
-                    >
-                      {t("copy") + t("optimize")}
-                    </button>
-                    <button
-                      className="bg-blue-500 hover:bg-blue-600 text-white rounded px-3 py-2 text-sm font-medium transition"
-                      onClick={() => onDownload(r.id)}
-                    >
-                      {t("download")}
-                    </button>
-                    <button
-                      className="bg-blue-400 hover:bg-blue-500 text-white rounded px-3 py-2 text-sm font-medium transition"
-                      onClick={() => onCopy(r.id, "base64")}
-                    >
-                      {t("copy") + "Base64"}
-                    </button>
-                    <button
-                      className="bg-blue-400 hover:bg-blue-500 text-white rounded px-3 py-2 text-sm font-medium transition"
-                      onClick={() => onCopy(r.id, "encode")}
-                    >
-                      {t("copy") + "CSS"}
-                    </button>
-                    <button
-                      className="bg-red-500 hover:bg-red-600 text-white rounded px-3 py-2 text-sm font-medium transition mt-2"
-                      onClick={() => onDelete(r.id)}
-                    >
-                      {t("delete")}
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            ))
-          )}
-        </tbody>
-      </table>
-    </div>
+
+      {panel === "code" && (
+        <div className="border-t border-gray-100 bg-gray-50/60 p-3 sm:p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
+            <p className="text-xs text-gray-500">{t("code_hint")}</p>
+            <div className="flex flex-wrap gap-1">
+              {copyBtn("base64", t("copy_base64"))}
+              {copyBtn("encode", t("copy_css"))}
+            </div>
+          </div>
+          <textarea
+            readOnly
+            value={r.optimizeSvg}
+            spellCheck={false}
+            aria-label={`${r.filename}.svg optimized code`}
+            onFocus={(e) => e.currentTarget.select()}
+            className="h-48 w-full resize-y rounded-[10px] border border-gray-200 bg-white p-3 font-mono text-xs leading-5 text-gray-700 outline-none focus:border-gray-400"
+          />
+        </div>
+      )}
+    </li>
+  );
+}
+
+export default function PreviewTable(props: PreviewTableProps) {
+  return (
+    <ul className="space-y-3">
+      {props.results.map((r) => (
+        <ResultRow key={r.id} r={r} {...props} />
+      ))}
+    </ul>
   );
 }

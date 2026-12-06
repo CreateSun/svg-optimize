@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import { SvgEditWorkspace } from "../components/SvgEditWorkspace";
+import { SiteHeader } from "../components/SiteHeader";
+import { SiteFooter } from "../components/SiteFooter";
+import type { CSSProperties } from "react";
 
-const displayFont = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-svg-edit-display",
-});
-
-const monoFont = IBM_Plex_Mono({
-  subsets: ["latin"],
-  variable: "--font-svg-edit-mono",
-  weight: ["400", "500"],
-});
+// 编辑器原先单独加载 Space Grotesk + IBM Plex Mono，现在与全站统一用 Geist
+const fontVars = {
+  "--font-svg-edit-display": "var(--font-geist-sans)",
+  "--font-svg-edit-mono": "var(--font-geist-mono)",
+} as CSSProperties;
 
 export const metadata: Metadata = {
   title: "SVG Editor - Free Online SVG Code Editor with Live Preview",
@@ -76,13 +73,15 @@ export default function SvgEditPage() {
   };
 
   return (
-    <div className={`${displayFont.variable} ${monoFont.variable}`}>
+    <div style={fontVars}>
+      <SiteHeader />
       <Script
         id="svg-edit-structured-data"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <SvgEditWorkspace />
+      <SiteFooter lang="en" />
     </div>
   );
 }

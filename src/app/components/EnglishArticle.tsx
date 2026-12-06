@@ -72,7 +72,7 @@ export function EnglishArticle() {
   return (
     <article className="w-full min-w-0 max-w-4xl space-y-8 break-words text-left text-base leading-7 text-gray-800">
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           How SVG Optimize compares with other free SVG optimizers
         </h2>
         <p>
@@ -141,7 +141,7 @@ export function EnglishArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           What an svg optimize pass removes
         </h2>
         <p>
@@ -182,7 +182,7 @@ export function EnglishArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           How to use SVG Optimize
         </h2>
         <ol className="list-decimal space-y-3 pl-6">
@@ -271,7 +271,7 @@ export function EnglishArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Why this svg optimizer runs locally
         </h2>
         <p>
@@ -291,7 +291,7 @@ export function EnglishArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           What the main switches control
         </h2>
         <ul className="list-disc space-y-3 pl-6">
@@ -342,7 +342,7 @@ export function EnglishArticle() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Frequently asked questions
         </h2>
         {englishFaqs.map(({ question, answer }) => (

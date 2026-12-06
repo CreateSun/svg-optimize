@@ -190,7 +190,7 @@ const importTabs: { id: ImportTab; label: string }[] = [
 ];
 
 const canvasThemes: { id: ExportThemeId; label: string; className: string }[] = [
-  { id: "paper", label: "Paper", className: "bg-[#f8f5ec]" },
+  { id: "paper", label: "Paper", className: "bg-[#f4f4f5]" },
   {
     id: "grid",
     label: "Grid",
@@ -362,7 +362,7 @@ const svgAttributeCompletions = [
 const svgEditorTheme = EditorView.theme({
   "&": {
     backgroundColor: "#18202a",
-    color: "#f7f5ef",
+    color: "#f4f4f5",
     borderRadius: "22px",
     overflow: "hidden",
   },
@@ -379,7 +379,7 @@ const svgEditorTheme = EditorView.theme({
   },
   ".cm-content": {
     padding: "16px 0",
-    caretColor: "#ffb347",
+    caretColor: "#93b8fd",
   },
   ".cm-line": {
     padding: "0 16px",
@@ -390,23 +390,23 @@ const svgEditorTheme = EditorView.theme({
     borderRight: "1px solid rgba(255,255,255,0.1)",
   },
   ".cm-activeLine": {
-    backgroundColor: "rgba(255, 179, 71, 0.08)",
+    backgroundColor: "rgba(36, 89, 220, 0.08)",
   },
   ".cm-activeLineGutter": {
-    backgroundColor: "rgba(255, 179, 71, 0.12)",
+    backgroundColor: "rgba(36, 89, 220, 0.12)",
     color: "#ffd8a1",
   },
   ".cm-selectionBackground, &.cm-focused .cm-selectionBackground": {
-    backgroundColor: "rgba(255, 179, 71, 0.24)",
+    backgroundColor: "rgba(36, 89, 220, 0.24)",
   },
   ".cm-tooltip.cm-tooltip-autocomplete": {
     border: "1px solid rgba(255,255,255,0.08)",
     backgroundColor: "#121922",
-    color: "#f7f5ef",
+    color: "#f4f4f5",
   },
   ".cm-tooltip-autocomplete > ul > li[aria-selected]": {
-    backgroundColor: "rgba(255, 179, 71, 0.12)",
-    color: "#fff7ea",
+    backgroundColor: "rgba(36, 89, 220, 0.12)",
+    color: "#fafafa",
   },
 });
 
@@ -693,7 +693,7 @@ function paintPreviewBackground(
     return;
   }
 
-  context.fillStyle = "#f8f5ec";
+  context.fillStyle = "#f4f4f5";
   context.fillRect(0, 0, width, height);
 
   if (themeId === "grid") {
@@ -874,10 +874,10 @@ function ActionButton({
       onClick={onClick}
       disabled={disabled}
       className={[
-        "inline-flex min-h-11 items-center justify-center rounded-full px-4 text-sm font-semibold transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b2c] disabled:cursor-not-allowed disabled:opacity-45",
+        "inline-flex min-h-11 items-center justify-center rounded-full px-4 text-sm font-semibold transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2459dc] disabled:cursor-not-allowed disabled:opacity-45",
         variant === "primary"
-          ? "bg-[#11151c] text-[#fff7ea] shadow-[0_16px_30px_rgba(17,21,28,0.18)] hover:-translate-y-0.5 hover:bg-[#1c232d]"
-          : "border border-[#d8d2c7] bg-white/85 text-[#18202a] hover:-translate-y-0.5 hover:border-[#11151c]",
+          ? "bg-[#11151c] text-[#fafafa] shadow-[0_16px_30px_rgba(17,21,28,0.18)] hover:-translate-y-0.5 hover:bg-[#1c232d]"
+          : "border border-[#d4d4d8] bg-white/85 text-[#18202a] hover:-translate-y-0.5 hover:border-[#11151c]",
       ].join(" ")}
     >
       {children}
@@ -918,17 +918,17 @@ function ImportCard({
       type="button"
       onClick={onAction}
       className={[
-        "group rounded-[24px] border p-4 text-left transition duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b2c]",
+        "group rounded-[24px] border p-4 text-left transition duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2459dc]",
         tone === "dark"
-          ? "border-white/10 bg-[#121922] text-white hover:border-[#ffb347]"
-          : "border-[#e4ddcf] bg-white/90 hover:border-[#11151c]",
+          ? "border-white/10 bg-[#121922] text-white hover:border-[#93b8fd]"
+          : "border-[#e7e7ea] bg-white/90 hover:border-[#11151c]",
       ].join(" ")}
     >
       <div className="flex items-start justify-between gap-4">
         <div className="grid gap-2">
           <div className={tone === "dark" ? "text-white" : "text-[#11151c]"}>
             <div className="font-[family:var(--font-svg-edit-display)] text-lg font-semibold">{title}</div>
-            <div className={tone === "dark" ? "text-sm text-white/62" : "text-sm text-[#687282]"}>{subtitle}</div>
+            <div className={tone === "dark" ? "text-sm text-white/62" : "text-sm text-[#71717a]"}>{subtitle}</div>
           </div>
           {meta ? (
             <div className={tone === "dark" ? "text-[11px] uppercase tracking-[0.22em] text-white/45" : "text-[11px] uppercase tracking-[0.22em] text-[#6b7280]"}>
@@ -940,7 +940,7 @@ function ImportCard({
         <div
           className={[
             "flex h-16 w-16 shrink-0 items-center justify-center rounded-[18px] border",
-            tone === "dark" ? "border-white/10 bg-white/5" : "border-[#ede7db] bg-[#fcfaf6]",
+            tone === "dark" ? "border-white/10 bg-white/5" : "border-[#e7e7ea] bg-[#fafafa]",
           ].join(" ")}
         >
           <Image
@@ -954,7 +954,7 @@ function ImportCard({
         </div>
       </div>
 
-      <div className="mt-4 inline-flex rounded-full border border-[#ffb347]/30 bg-[#ffb347]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#ffb347]">
+      <div className="mt-4 inline-flex rounded-full border border-[#93b8fd]/30 bg-[#93b8fd]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#93b8fd]">
         {actionLabel}
       </div>
     </button>
@@ -976,7 +976,7 @@ function LibraryButton({
     <button
       type="button"
       onClick={onClick}
-      className="group flex w-full items-center gap-3 rounded-[20px] border border-[#ddd5c8] bg-[#f7f1e6] px-3 py-3 text-left transition duration-200 hover:-translate-y-0.5 hover:border-[#11151c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b2c]"
+      className="group flex w-full items-center gap-3 rounded-[20px] border border-[#e4e4e7] bg-[#f7f1e6] px-3 py-3 text-left transition duration-200 hover:-translate-y-0.5 hover:border-[#11151c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2459dc]"
     >
       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] border border-[#e7dcc9] bg-white shadow-[0_10px_24px_rgba(17,21,28,0.08)]">
         <Image
@@ -992,7 +992,7 @@ function LibraryButton({
         <div className="font-[family:var(--font-svg-edit-display)] text-base font-semibold tracking-[-0.03em] text-[#11151c]">
           {title}
         </div>
-        <div className="truncate text-xs text-[#687282]">{subtitle}</div>
+        <div className="truncate text-xs text-[#71717a]">{subtitle}</div>
       </div>
     </button>
   );
@@ -1339,19 +1339,19 @@ export function SvgEditWorkspace() {
   }
 
   return (
-    <main className="min-h-dvh overflow-hidden bg-[radial-gradient(circle_at_top_left,_rgba(255,214,153,0.58),_transparent_24%),radial-gradient(circle_at_88%_12%,_rgba(255,107,44,0.12),_transparent_18%),linear-gradient(180deg,_#f6efe3_0%,_#ece3d3_100%)] text-[#11151c]">
+    <main id="main" className="min-h-dvh overflow-hidden bg-[var(--color-canvas)] text-[#11151c]">
       <div className="mx-auto flex min-h-dvh w-full max-w-[1720px] flex-col px-4 py-5 sm:px-6 lg:px-8">
         <section className="rounded-[32px] border border-white/70 bg-white/55 p-4 shadow-[0_22px_70px_rgba(17,21,28,0.09)] backdrop-blur-xl sm:p-6">
           <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
             <div className="max-w-3xl">
-              <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-[#e2dacb] bg-white/70 px-3 py-2 text-xs uppercase tracking-[0.28em] text-[#556070]">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#ff6b2c]" />
+              <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-[#e4e4e7] bg-white/70 px-3 py-2 text-xs uppercase tracking-[0.28em] text-[#52525b]">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#2459dc]" />
                 Local-only SVG editor
               </div>
               <h1 className="font-[family:var(--font-svg-edit-display)] text-4xl font-semibold leading-[0.98] tracking-[-0.04em] text-[#11151c] sm:text-5xl lg:text-6xl">
                 Edit SVG like a layout tool, ship it like code.
               </h1>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-[#45505f] sm:text-lg">
+              <p className="mt-4 max-w-2xl text-base leading-7 text-[#52525b] sm:text-lg">
                 Import presets, pull icons from Lucide, parse public iconfont symbol links, and keep every result editable as plain SVG markup.
               </p>
             </div>
@@ -1380,11 +1380,11 @@ export function SvgEditWorkspace() {
             <ActionButton onClick={handleReset}>Reset</ActionButton>
             <Link
               href="/"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-transparent px-4 text-sm font-semibold text-[#4b5563] transition hover:text-[#11151c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b2c]"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-transparent px-4 text-sm font-semibold text-[#4b5563] transition hover:text-[#11151c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2459dc]"
             >
               Back to optimizer
             </Link>
-            <span className="rounded-full border border-[#e5ddd0] bg-white/75 px-3 py-2 text-xs text-[#5a6472]">
+            <span className="rounded-full border border-[#e4e4e7] bg-white/75 px-3 py-2 text-xs text-[#52525b]">
               Shortcuts: Ctrl/Cmd + S downloads, Ctrl/Cmd + I toggles icon libraries
             </span>
           </div>
@@ -1418,7 +1418,7 @@ export function SvgEditWorkspace() {
               <button
                 type="button"
                 onClick={() => setIsPresetPanelOpen((current) => !current)}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-2xl border border-[#ddd5c8] bg-white/85 text-sm font-semibold text-[#11151c] transition hover:border-[#11151c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b2c]"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-2xl border border-[#e4e4e7] bg-white/85 text-sm font-semibold text-[#11151c] transition hover:border-[#11151c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2459dc]"
                 aria-expanded={isPresetPanelOpen}
                 aria-label={isPresetPanelOpen ? "Collapse quick presets" : "Expand quick presets"}
               >
@@ -1434,7 +1434,7 @@ export function SvgEditWorkspace() {
                   onClick={() => handleTemplatePick(template, "Quick preset")}
                   title={`${template.name}: ${template.label}`}
                   className={[
-                    "group w-full overflow-hidden rounded-[20px] border border-[#e4ddcf] bg-white/85 text-left transition duration-200 hover:-translate-y-0.5 hover:border-[#11151c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b2c]",
+                    "group w-full overflow-hidden rounded-[20px] border border-[#e7e7ea] bg-white/85 text-left transition duration-200 hover:-translate-y-0.5 hover:border-[#11151c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2459dc]",
                     isPresetPanelOpen ? "p-3.5" : "flex h-14 items-center justify-center p-0",
                   ].join(" ")}
                 >
@@ -1445,9 +1445,9 @@ export function SvgEditWorkspace() {
                           <div className="font-[family:var(--font-svg-edit-display)] text-base font-semibold tracking-[-0.03em] text-[#11151c]">
                             {template.name}
                           </div>
-                          <div className="mt-1 text-xs text-[#687282]">{template.group}</div>
+                          <div className="mt-1 text-xs text-[#71717a]">{template.group}</div>
                         </div>
-                        <div className="rounded-full border border-[#ede7db] px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-[#6b7280] transition group-hover:border-[#11151c] group-hover:text-[#11151c]">
+                        <div className="rounded-full border border-[#e7e7ea] px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-[#6b7280] transition group-hover:border-[#11151c] group-hover:text-[#11151c]">
                           Load
                         </div>
                       </div>
@@ -1508,7 +1508,7 @@ export function SvgEditWorkspace() {
             ) : null}
 
             {isPresetPanelOpen ? (
-              <div className="mt-4 rounded-[24px] border border-dashed border-[#d9cfbd] bg-[#fcfaf6] p-4">
+              <div className="mt-4 rounded-[24px] border border-dashed border-[#d9cfbd] bg-[#fafafa] p-4">
                 <div className="text-xs uppercase tracking-[0.24em] text-[#6b7280]">Usage</div>
                 <p className="mt-3 text-sm leading-6 text-[#4b5563]">
                   Left for icon intake, center for markup editing, right for visual inspection. Library buttons open full-screen selection without squeezing the editor.
@@ -1521,7 +1521,7 @@ export function SvgEditWorkspace() {
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <div className="text-xs uppercase tracking-[0.28em] text-[#f7d7a8]">Editor</div>
-                <h2 className="mt-2 font-[family:var(--font-svg-edit-display)] text-2xl font-semibold tracking-[-0.04em] text-[#fff7ea]">
+                <h2 className="mt-2 font-[family:var(--font-svg-edit-display)] text-2xl font-semibold tracking-[-0.04em] text-[#fafafa]">
                   Direct markup control
                 </h2>
               </div>
@@ -1596,10 +1596,10 @@ export function SvgEditWorkspace() {
                       type="button"
                       onClick={() => setCanvasTheme(theme.id)}
                       className={[
-                        "min-h-11 rounded-2xl border px-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b2c]",
+                        "min-h-11 rounded-2xl border px-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2459dc]",
                         theme.id === canvasTheme
-                          ? "border-[#11151c] bg-[#11151c] text-[#fff7ea]"
-                          : "border-[#ddd5c8] bg-white/80 text-[#11151c] hover:border-[#11151c]",
+                          ? "border-[#11151c] bg-[#11151c] text-[#fafafa]"
+                          : "border-[#e4e4e7] bg-white/80 text-[#11151c] hover:border-[#11151c]",
                       ].join(" ")}
                     >
                       {theme.label}
@@ -1619,11 +1619,11 @@ export function SvgEditWorkspace() {
                   max="160"
                   value={zoom}
                   onChange={(event) => setZoom(Number(event.target.value))}
-                  className="accent-[#ff6b2c]"
+                  className="accent-[#2459dc]"
                 />
               </label>
 
-              <div className="rounded-[24px] border border-[#ddd5c8] bg-[#fcfaf6] p-4">
+              <div className="rounded-[24px] border border-[#e4e4e7] bg-[#fafafa] p-4">
                 <div className="text-sm font-semibold text-[#11151c]">Imported source</div>
                 <div className="mt-3 flex items-center justify-between gap-3">
                   <div>
@@ -1633,7 +1633,7 @@ export function SvgEditWorkspace() {
                     <div className="mt-1 text-sm text-[#6b7280]">{importMeta.sourceLabel}</div>
                   </div>
                   {!parsed.error ? (
-                  <div className="flex h-16 w-16 items-center justify-center rounded-[18px] border border-[#ede7db] bg-white">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-[18px] border border-[#e7e7ea] bg-white">
                       <Image
                         src={previewSrc}
                         alt=""
@@ -1648,7 +1648,7 @@ export function SvgEditWorkspace() {
               </div>
 
               <div
-                className={`relative flex min-h-[360px] items-center justify-center overflow-hidden rounded-[28px] border border-[#ddd5c8] p-6 ${selectedTheme.className}`}
+                className={`relative flex min-h-[360px] items-center justify-center overflow-hidden rounded-[28px] border border-[#e4e4e7] p-6 ${selectedTheme.className}`}
               >
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.92),_transparent_58%)]" />
                 <div className="absolute inset-x-6 bottom-5 h-8 rounded-full bg-[rgba(17,21,28,0.08)] blur-2xl" />
@@ -1669,7 +1669,7 @@ export function SvgEditWorkspace() {
                 )}
               </div>
 
-              <div className="rounded-[26px] border border-[#ddd5c8] bg-[#fcfaf6] p-4">
+              <div className="rounded-[26px] border border-[#e4e4e7] bg-[#fafafa] p-4">
                 <div className="text-sm font-semibold text-[#11151c]">Root attributes</div>
                 <div className="mt-4 grid gap-3">
                   <label className="grid gap-2">
@@ -1678,7 +1678,7 @@ export function SvgEditWorkspace() {
                       type="text"
                       value={parsed.width === "Auto" ? "" : parsed.width}
                       onChange={(event) => setSvgSource(updateSvgRootAttribute(svgSource, "width", event.target.value))}
-                      className="min-h-11 rounded-2xl border border-[#d8d2c7] bg-white px-4 text-sm outline-none transition focus:border-[#11151c]"
+                      className="min-h-11 rounded-2xl border border-[#d4d4d8] bg-white px-4 text-sm outline-none transition focus:border-[#11151c]"
                       placeholder="320"
                     />
                   </label>
@@ -1688,7 +1688,7 @@ export function SvgEditWorkspace() {
                       type="text"
                       value={parsed.height === "Auto" ? "" : parsed.height}
                       onChange={(event) => setSvgSource(updateSvgRootAttribute(svgSource, "height", event.target.value))}
-                      className="min-h-11 rounded-2xl border border-[#d8d2c7] bg-white px-4 text-sm outline-none transition focus:border-[#11151c]"
+                      className="min-h-11 rounded-2xl border border-[#d4d4d8] bg-white px-4 text-sm outline-none transition focus:border-[#11151c]"
                       placeholder="320"
                     />
                   </label>
@@ -1698,7 +1698,7 @@ export function SvgEditWorkspace() {
                       type="text"
                       value={parsed.title}
                       onChange={(event) => setSvgSource(updateSvgTitle(svgSource, event.target.value))}
-                      className="min-h-11 rounded-2xl border border-[#d8d2c7] bg-white px-4 text-sm outline-none transition focus:border-[#11151c]"
+                      className="min-h-11 rounded-2xl border border-[#d4d4d8] bg-white px-4 text-sm outline-none transition focus:border-[#11151c]"
                       placeholder="Accessible title"
                     />
                   </label>
@@ -1715,7 +1715,7 @@ export function SvgEditWorkspace() {
                 <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
                   <div className="max-w-2xl">
                     <div className="text-xs uppercase tracking-[0.28em] text-white/45">Icon library</div>
-                    <h2 className="mt-2 font-[family:var(--font-svg-edit-display)] text-3xl font-semibold tracking-[-0.04em] text-[#fff7ea]">
+                    <h2 className="mt-2 font-[family:var(--font-svg-edit-display)] text-3xl font-semibold tracking-[-0.04em] text-[#fafafa]">
                       {activeImportTabLabel}
                     </h2>
                     <p className="mt-3 max-w-xl text-sm leading-6 text-white/65">
@@ -1730,9 +1730,9 @@ export function SvgEditWorkspace() {
                         type="button"
                         onClick={() => setActiveImportTab(tab.id)}
                         className={[
-                          "min-h-11 rounded-full px-4 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b2c]",
+                          "min-h-11 rounded-full px-4 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2459dc]",
                           activeImportTab === tab.id
-                            ? "bg-[#ffb347] text-[#11151c]"
+                            ? "bg-[#93b8fd] text-[#11151c]"
                             : "border border-white/10 bg-white/5 text-white/72 hover:border-white/25 hover:text-white",
                         ].join(" ")}
                       >
@@ -1742,7 +1742,7 @@ export function SvgEditWorkspace() {
                     <button
                       type="button"
                       onClick={() => setIsImportPanelOpen(false)}
-                      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 px-4 text-sm font-semibold text-white/78 transition hover:border-white/25 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6b2c]"
+                      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 px-4 text-sm font-semibold text-white/78 transition hover:border-white/25 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2459dc]"
                     >
                       Close
                     </button>
@@ -1755,7 +1755,7 @@ export function SvgEditWorkspace() {
                     value={importQuery}
                     onChange={(event) => setImportQuery(event.target.value)}
                     placeholder={activeImportTab === "presets" ? "Search presets, groups, or labels" : "Search Lucide icons or tags"}
-                    className="min-h-12 w-full rounded-[20px] border border-white/10 bg-white/5 px-4 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-[#ffb347]"
+                    className="min-h-12 w-full rounded-[20px] border border-white/10 bg-white/5 px-4 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-[#93b8fd]"
                   />
                 ) : null}
               </div>
@@ -1819,7 +1819,7 @@ export function SvgEditWorkspace() {
                         value={iconfontUrl}
                         onChange={(event) => setIconfontUrl(event.target.value)}
                         placeholder="https://at.alicdn.com/t/c/font_xxx.js"
-                        className="mt-4 min-h-12 w-full rounded-[18px] border border-white/10 bg-[#0f1419] px-4 text-sm text-white outline-none transition placeholder:text-white/28 focus:border-[#ffb347]"
+                        className="mt-4 min-h-12 w-full rounded-[18px] border border-white/10 bg-[#0f1419] px-4 text-sm text-white outline-none transition placeholder:text-white/28 focus:border-[#93b8fd]"
                       />
                       <div className="mt-4 flex flex-wrap gap-3">
                         <ActionButton onClick={handleIconfontParse} disabled={iconfontState.status === "loading"}>

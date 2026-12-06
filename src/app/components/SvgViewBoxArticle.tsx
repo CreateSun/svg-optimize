@@ -43,7 +43,7 @@ export function SvgViewBoxArticle() {
       </p>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">The four numbers</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">The four numbers</h2>
         <p>
           The pattern is <code>viewBox</code> followed by min-x, min-y, width,
           and height. Its
@@ -110,7 +110,7 @@ export function SvgViewBoxArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">Width and height</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Width and height</h2>
         <p>
           The <code>width</code> and <code>height</code> attributes, when present,
           set the viewport dimensions. CSS can also set the displayed size, so
@@ -129,7 +129,7 @@ export function SvgViewBoxArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           <code>preserveAspectRatio</code>
         </h2>
         <p>
@@ -158,7 +158,7 @@ export function SvgViewBoxArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Why not to delete it to save bytes
         </h2>
         <p>
@@ -189,7 +189,7 @@ export function SvgViewBoxArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           A short coordinate example
         </h2>
         <pre className="whitespace-pre-wrap overflow-x-auto rounded-lg bg-gray-100 p-4 text-sm leading-6">
@@ -207,7 +207,7 @@ export function SvgViewBoxArticle() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Frequently asked questions
         </h2>
         {svgViewBoxFaqs.map(({ question, answer }) => (

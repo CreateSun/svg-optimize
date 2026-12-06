@@ -44,7 +44,7 @@ export function SvgoArticle() {
       </p>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">What it rewrites</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">What it rewrites</h2>
         <p>
           A drawing exported from an editor can carry comments, metadata, and
           editor namespaces alongside the visible geometry. Cleanup can remove
@@ -72,7 +72,7 @@ export function SvgoArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Browser and command line
         </h2>
         <p>
@@ -140,7 +140,7 @@ export function SvgoArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Switches that change more than size
         </h2>
         <p>
@@ -185,7 +185,7 @@ export function SvgoArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Where to use it here
         </h2>
         <p>
@@ -225,7 +225,7 @@ export function SvgoArticle() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Frequently asked questions
         </h2>
         {svgoFaqs.map(({ question, answer }) => (

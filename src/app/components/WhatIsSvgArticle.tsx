@@ -42,7 +42,7 @@ export function WhatIsSvgArticle() {
       </p>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Drawing instructions, not pixels
         </h2>
         <p>
@@ -65,7 +65,7 @@ export function WhatIsSvgArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           What is inside the file
         </h2>
         <p>
@@ -105,7 +105,7 @@ export function WhatIsSvgArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           When an SVG is the right file
         </h2>
         <p>
@@ -167,7 +167,7 @@ export function WhatIsSvgArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           How a page uses an SVG
         </h2>
         <p>
@@ -194,7 +194,7 @@ export function WhatIsSvgArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Making a large SVG smaller
         </h2>
         <p>
@@ -220,7 +220,7 @@ export function WhatIsSvgArticle() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Frequently asked questions
         </h2>
         {whatIsSvgFaqs.map(({ question, answer }) => (

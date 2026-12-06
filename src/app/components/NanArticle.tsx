@@ -44,7 +44,7 @@ export function NanArticle() {
       </p>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           What NaN in a path actually means
         </h2>
         <p>
@@ -67,7 +67,7 @@ export function NanArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           The arc command with joined flags
         </h2>
         <p>
@@ -146,7 +146,7 @@ export function NanArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Why the preview does not catch it
         </h2>
         <p>
@@ -168,7 +168,7 @@ export function NanArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           How to check a file for NaN
         </h2>
         <p>
@@ -207,7 +207,7 @@ export function NanArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           A short checklist before you replace an asset
         </h2>
         <div className="overflow-x-auto">
@@ -258,7 +258,7 @@ export function NanArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           What to do with a file that comes back broken
         </h2>
         <p>
@@ -290,7 +290,7 @@ export function NanArticle() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           Frequently asked questions
         </h2>
         {nanFaqs.map(({ question, answer }) => (

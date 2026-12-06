@@ -49,7 +49,7 @@ export function SvgToIcoArticle() {
   return (
     <article className="w-full min-w-0 max-w-4xl space-y-8 break-words text-left text-base leading-7 text-gray-800">
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">How to convert SVG to ICO</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">How to convert SVG to ICO</h2>
         <ol className="list-decimal space-y-2 pl-6">
           <li>Drop your SVG into the box above, choose it from disk, or paste the SVG code anywhere on the page.</li>
           <li>
@@ -65,7 +65,7 @@ export function SvgToIcoArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">What a favicon setup needs today</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">What a favicon setup needs today</h2>
         <p>
           A modern site usually ships three files. The SVG favicon is used by current desktop browsers and stays
           sharp at any density. The .ico sits at <code>/favicon.ico</code> as the fallback, because browsers and
@@ -87,7 +87,7 @@ export function SvgToIcoArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">PNG or BMP inside the .ico: measured</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">PNG or BMP inside the .ico: measured</h2>
         <p>
           An .ico file is a small directory followed by one image per size. Each image can be stored as a PNG,
           which Windows has accepted since Vista and every current browser reads, or as an uncompressed BMP, the
@@ -132,7 +132,7 @@ export function SvgToIcoArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">Why each size is rendered from the vector</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Why each size is rendered from the vector</h2>
         <p>
           Many converters render the SVG once at 256×256 and shrink that bitmap for the smaller sizes.
           Downscaling averages neighbouring pixels, so a one-pixel line at 16×16 turns into a grey smear. Here the
@@ -151,7 +151,7 @@ export function SvgToIcoArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">Common problems when converting SVG to ICO</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Common problems when converting SVG to ICO</h2>
         <ul className="list-disc space-y-2 pl-6">
           <li>
             <strong>The icon is black.</strong> Stroke icon sets use <code>currentColor</code>, which has no color
@@ -185,7 +185,7 @@ export function SvgToIcoArticle() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-blue-700">Frequently asked questions</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">Frequently asked questions</h2>
         {svgToIcoFaqs.map(({ question, answer }) => (
           <div key={question} className="space-y-2">
             <h3 className="text-lg font-semibold text-gray-900">{question}</h3>

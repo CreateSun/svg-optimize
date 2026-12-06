@@ -2,6 +2,8 @@ import Script from "next/script";
 import "./globals.css";
 import { Metadata } from "next";
 import DocumentHtml from "./components/DocumentHtml";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://svg-optimize.com"),
@@ -16,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <DocumentHtml>
+    <DocumentHtml className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <head>
         <script
           defer

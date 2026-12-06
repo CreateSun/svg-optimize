@@ -7,6 +7,8 @@ import {
   wrapUsage,
   type Usage,
 } from "../lib/dataUri";
+import { UploadCloud } from "lucide-react";
+import { track } from "../lib/track";
 
 type SvgoFn = (args: Record<string, unknown>) => { result?: { data?: string } } | undefined;
 
@@ -102,6 +104,7 @@ export function SvgToBase64Tool() {
         setError(`${file.name} is not an SVG file.`);
         return;
       }
+      track("upload", { page: "svg-to-base64", method: "file", count: 1 });
       file.text().then((t) => loadText(file.name, t));
     },
     [loadText]
@@ -171,6 +174,7 @@ export function SvgToBase64Tool() {
 
   const copy = (key: string, text: string) =>
     navigator.clipboard?.writeText(text).then(() => {
+      track("copy", { page: "svg-to-base64", type: key });
       setCopied(key);
       setTimeout(() => setCopied(""), 1500);
     });
@@ -178,10 +182,18 @@ export function SvgToBase64Tool() {
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <div
-        className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-6 text-center transition ${
-          dragging ? "border-blue-500 bg-blue-50" : "border-gray-300 bg-gray-50 hover:border-blue-400"
+        className={`flex cursor-pointer flex-col items-center justify-center gap-2 min-h-[180px] rounded-[var(--radius-card)] border-[1.5px] border-dashed p-6 text-center transition-all duration-200 ${
+          dragging ? "border-blue-500 bg-blue-50/70 shadow-[0_0_0_4px_rgb(36_89_220/0.08)]" : "border-gray-300 bg-white hover:border-gray-400"
         }`}
         onClick={() => inputRef.current?.click()}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            inputRef.current?.click();
+          }
+        }}
         onDragOver={(e) => {
           e.preventDefault();
           setDragging(true);
@@ -200,7 +212,8 @@ export function SvgToBase64Tool() {
           className="hidden"
           onChange={(e) => onFiles(e.target.files)}
         />
-        <p className="text-lg font-semibold text-gray-700">
+        <span className="mb-1 flex h-12 w-12 items-center justify-center rounded-2xl border border-gray-200 bg-gray-50 text-gray-700"><UploadCloud size={22} strokeWidth={1.6} aria-hidden /></span>
+        <p className="text-base font-semibold tracking-tight text-gray-900 sm:text-lg">
           {name ? `Loaded: ${name} — drop another to replace` : "Drop an SVG here, click to choose, or paste SVG code"}
         </p>
         <p className="text-sm text-gray-500">Encoded in your browser. The file is not uploaded.</p>
@@ -208,13 +221,13 @@ export function SvgToBase64Tool() {
 
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <label htmlFor="svg-source" className="font-semibold text-gray-800">
+          <label htmlFor="svg-source" className="text-sm font-medium text-gray-900">
             SVG code{svg ? ` (${formatBytes(sourceBytes)})` : ""}
           </label>
           {!svg && (
             <button
               type="button"
-              className="rounded bg-gray-100 px-2 py-1 text-xs text-gray-700 hover:bg-gray-200"
+              className="btn btn-secondary btn-sm"
               onClick={() => loadText("sample.svg", SAMPLE)}
             >
               Try a sample icon
@@ -235,7 +248,7 @@ export function SvgToBase64Tool() {
         />
       </div>
 
-      <div className="flex flex-col gap-3 rounded-xl border border-gray-200 p-4 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
+      <div className="flex flex-col gap-3 card p-4 sm:p-5 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
         <label className="flex items-center gap-2">
           <input
             type="checkbox"
@@ -253,7 +266,7 @@ export function SvgToBase64Tool() {
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-gray-700">Output as</span>
           {USAGES.map((u) => (
-            <label key={u.id} className="flex items-center gap-1 rounded border px-2 py-1">
+            <label key={u.id} className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 transition hover:border-gray-400">
               <input type="radio" name="usage" checked={usage === u.id} onChange={() => setUsage(u.id)} />
               {u.label}
             </label>
@@ -261,16 +274,16 @@ export function SvgToBase64Tool() {
         </div>
       </div>
 
-      {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+      {error && <p className="rounded-xl border border-red-100 bg-[var(--color-danger-soft)] px-4 py-3 text-sm text-[var(--color-danger)]" role="alert">{error}</p>}
 
       {variants.length > 0 && (
         <div className="grid min-w-0 gap-4 md:grid-cols-2">
           {variants.map((v) => {
             const g = gz[v.key];
             return (
-              <section key={v.key} className="flex min-w-0 flex-col gap-2 rounded-xl border border-gray-200 p-4">
+              <section key={v.key} className="flex min-w-0 flex-col gap-2 card p-4 sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-semibold text-gray-800">
+                  <h3 className="text-sm font-medium text-gray-900">
                     {v.title}
                     {smaller === v.key && (
                       <span className="ml-2 rounded bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-800">
@@ -295,9 +308,7 @@ export function SvgToBase64Tool() {
                 />
                 <button
                   type="button"
-                  className={`self-start rounded-lg px-4 py-2 text-sm font-semibold ${
-                    smaller === v.key ? "bg-blue-600 text-white hover:bg-blue-700" : "border border-gray-300 hover:bg-gray-50"
-                  }`}
+                  className={`btn self-start ${smaller === v.key ? "btn-primary" : "btn-secondary"}`}
                   onClick={() => copy(v.key, v.output)}
                 >
                   {copied === v.key ? "Copied" : `Copy ${v.title.toLowerCase()}`}

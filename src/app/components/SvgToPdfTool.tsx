@@ -11,6 +11,8 @@ import {
   type PdfSource,
   type ScaleMode,
 } from "../lib/pdf";
+import { UploadCloud } from "lucide-react";
+import { track } from "../lib/track";
 
 interface Item extends PdfSource {
   id: number;
@@ -58,6 +60,7 @@ export function SvgToPdfTool() {
   const onFiles = useCallback(
     async (files: FileList | File[] | null) => {
       if (!files) return;
+      track("upload", { page: "svg-to-pdf", method: "file", count: Array.from(files).length });
       const problems: string[] = [];
       for (const file of Array.from(files)) {
         if (!(file.type === "image/svg+xml" || /\.svg$/i.test(file.name))) {
@@ -148,6 +151,7 @@ export function SvgToPdfTool() {
 
   const download = () => {
     if (!pdf) return;
+    track("download", { page: "svg-to-pdf", pages: items.length });
     const a = document.createElement("a");
     a.href = pdf.url;
     a.download = filename;
@@ -161,10 +165,18 @@ export function SvgToPdfTool() {
   return (
     <div className="flex flex-col gap-6">
       <div
-        className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-8 text-center transition ${
-          dragging ? "border-blue-500 bg-blue-50" : "border-gray-300 bg-gray-50 hover:border-blue-400"
+        className={`flex cursor-pointer flex-col items-center justify-center gap-2 min-h-[210px] rounded-[var(--radius-card)] border-[1.5px] border-dashed p-8 text-center transition-all duration-200 ${
+          dragging ? "border-blue-500 bg-blue-50/70 shadow-[0_0_0_4px_rgb(36_89_220/0.08)]" : "border-gray-300 bg-white hover:border-gray-400"
         }`}
         onClick={() => inputRef.current?.click()}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            inputRef.current?.click();
+          }
+        }}
         onDragOver={(e) => {
           e.preventDefault();
           setDragging(true);
@@ -187,25 +199,26 @@ export function SvgToPdfTool() {
             e.target.value = "";
           }}
         />
-        <p className="text-lg font-semibold text-gray-700">
+        <span className="mb-1 flex h-12 w-12 items-center justify-center rounded-2xl border border-gray-200 bg-gray-50 text-gray-700"><UploadCloud size={22} strokeWidth={1.6} aria-hidden /></span>
+        <p className="text-base font-semibold tracking-tight text-gray-900 sm:text-lg">
           {items.length ? "Drop more SVG files to add pages" : "Drop SVG files here, click to choose, or paste SVG code"}
         </p>
         <p className="text-sm text-gray-500">One page per SVG, kept as vectors. Converted in your browser, nothing is uploaded.</p>
       </div>
 
-      {shownError && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{shownError}</p>}
+      {shownError && <p className="rounded-xl border border-red-100 bg-[var(--color-danger-soft)] px-4 py-3 text-sm text-[var(--color-danger)]" role="alert">{shownError}</p>}
 
       {items.length > 0 && (
         <ol className="divide-y divide-gray-100 rounded-xl border border-gray-200">
           {items.map((it, index) => (
             <li key={it.id} className="flex flex-wrap items-center gap-3 p-3">
               <span className="w-6 text-center text-sm text-gray-400">{index + 1}</span>
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded bg-[conic-gradient(#eee_25%,#fff_0_50%,#eee_0_75%,#fff_0)] bg-[length:12px_12px]">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center checker rounded-lg border border-gray-200">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={it.thumb} alt="" className="max-h-12 max-w-12" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-gray-800">{it.name}.svg</p>
+                <p className="truncate text-sm font-medium text-gray-900">{it.name}.svg</p>
                 <p className="text-xs text-gray-500">
                   {Math.round(it.widthPx)} × {Math.round(it.heightPx)} px
                 </p>
@@ -220,7 +233,7 @@ export function SvgToPdfTool() {
                   type="button"
                   aria-label={`Move ${it.name} up`}
                   disabled={index === 0}
-                  className="rounded border px-2 py-1 disabled:opacity-30"
+                  className="btn btn-secondary btn-sm btn-icon"
                   onClick={() => move(it.id, -1)}
                 >
                   ↑
@@ -229,7 +242,7 @@ export function SvgToPdfTool() {
                   type="button"
                   aria-label={`Move ${it.name} down`}
                   disabled={index === items.length - 1}
-                  className="rounded border px-2 py-1 disabled:opacity-30"
+                  className="btn btn-secondary btn-sm btn-icon"
                   onClick={() => move(it.id, 1)}
                 >
                   ↓
@@ -237,7 +250,7 @@ export function SvgToPdfTool() {
                 <button
                   type="button"
                   aria-label={`Remove ${it.name}`}
-                  className="rounded border px-2 py-1 text-red-700"
+                  className="btn btn-danger-ghost btn-sm"
                   onClick={() => remove(it.id)}
                 >
                   ✕
@@ -248,11 +261,11 @@ export function SvgToPdfTool() {
         </ol>
       )}
 
-      <div className="grid gap-4 rounded-xl border border-gray-200 p-4 text-sm sm:grid-cols-2">
+      <div className="grid gap-4 card p-4 sm:p-5 text-sm sm:grid-cols-2">
         <label className="flex flex-col gap-1">
-          <span className="font-semibold text-gray-800">Page size</span>
+          <span className="text-sm font-medium text-gray-900">Page size</span>
           <select
-            className="rounded border border-gray-300 p-2"
+            className="h-10 rounded-lg border border-gray-300 bg-white px-2.5"
             value={pageSize}
             onChange={(e) => setPageSize(e.target.value as PageSizeName)}
           >
@@ -264,9 +277,9 @@ export function SvgToPdfTool() {
           </select>
         </label>
         <label className="flex flex-col gap-1">
-          <span className="font-semibold text-gray-800">Orientation</span>
+          <span className="text-sm font-medium text-gray-900">Orientation</span>
           <select
-            className="rounded border border-gray-300 p-2 disabled:opacity-50"
+            className="h-10 rounded-lg border border-gray-300 bg-white px-2.5 disabled:opacity-50"
             value={orientation}
             disabled={!fixedPage}
             onChange={(e) => setOrientation(e.target.value as Orientation)}
@@ -277,11 +290,11 @@ export function SvgToPdfTool() {
           </select>
         </label>
         <label className="flex flex-col gap-1">
-          <span className="font-semibold text-gray-800">Margin: {marginMm} mm</span>
+          <span className="text-sm font-medium text-gray-900">Margin: {marginMm} mm</span>
           <input type="range" min={0} max={40} value={marginMm} onChange={(e) => setMarginMm(Number(e.target.value))} />
         </label>
         <div className="flex flex-col gap-1">
-          <span className="font-semibold text-gray-800">Scaling</span>
+          <span className="text-sm font-medium text-gray-900">Scaling</span>
           <label className="flex items-center gap-2">
             <input type="radio" disabled={!fixedPage} checked={scale === "fit"} onChange={() => setScale("fit")} />
             Fit to the page
@@ -294,11 +307,11 @@ export function SvgToPdfTool() {
       </div>
 
       {items.length > 0 && (
-        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-gray-200 p-4">
+        <div className="flex flex-wrap items-center gap-3 card p-4 sm:p-5">
           <button
             type="button"
             disabled={!pdf || busy}
-            className="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+            className="btn btn-primary"
             onClick={download}
           >
             {current?.error ? "Could not build PDF" : busy || !pdf ? "Building PDF…" : `Download ${filename} (${formatBytes(pdf.bytes.length)})`}

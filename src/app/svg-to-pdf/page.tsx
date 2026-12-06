@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { SiteFooter } from "../components/SiteFooter";
+import { PageShell } from "../components/PageShell";
 import { SvgToPdfToolLoader } from "../components/SvgToPdfToolLoader";
 import { SvgToPdfArticle, svgToPdfFaqs } from "../components/SvgToPdfArticle";
 
@@ -46,32 +45,18 @@ export default function SvgToPdfPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-200">
-      <main className="flex flex-col items-center px-2 pt-10">
-        <div className="flex w-full max-w-4xl flex-col gap-8 rounded-2xl border border-gray-100 bg-white/90 p-4 shadow-xl">
-          <div className="flex items-center justify-between">
-            <h1 className="mb-2 text-2xl font-extrabold tracking-tight text-gray-800 sm:text-3xl">
-              SVG to PDF Converter
-            </h1>
-            <Link href="/" className="text-sm text-blue-600 hover:text-gray-700">
-              SVG Optimizer →
-            </Link>
-          </div>
-          <p className="text-base text-gray-500 sm:text-lg">
-            Turn one or many SVG files into a PDF that stays vector: sharp at any zoom, text still selectable.
-            Everything runs in your browser, so the files never leave your device.
-          </p>
-          <SvgToPdfToolLoader />
-          <SvgToPdfArticle />
-        </div>
-        <SiteFooter lang="en" />
-      </main>
+    <>
+      <PageShell kind="tool" title="SVG to PDF Converter" lede={<>Turn one or many SVG files into a PDF that stays vector: sharp at any zoom, text still selectable.
+            Everything runs in your browser, so the files never leave your device.</>}>
+        <div className="tool"><SvgToPdfToolLoader /></div>
+        <div className="doc mx-auto max-w-3xl pt-10"><SvgToPdfArticle /></div>
+      </PageShell>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-    </div>
+    </>
   );
 }

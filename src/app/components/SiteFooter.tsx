@@ -1,108 +1,90 @@
 import Link from "next/link";
+import { BrandMark } from "./BrandMark";
+import { GUIDE_LINKS, TOOL_LINKS } from "./navLinks";
 
-/** 全站页脚。工具页和内容页共用，新增页面在这里登记一次即可。 */
+/** 全站页脚。工具页和内容页共用，新增页面在 navLinks.ts 登记一次即可。 */
 export function SiteFooter({ lang }: { lang: "en" | "zh" }) {
+  const zh = lang === "zh";
   return (
-      <footer className="text-gray-400 text-xs text-center select-none py-4 pt-8">
-        <div className="flex flex-wrap justify-center gap-8 py-4 text-sm">
-          <Link
-            href={lang === "en" ? "/" : "/zh"}
-            className="text-blue-600 hover:text-gray-700"
-          >
-            Home
+    <footer className="mt-20 border-t border-gray-200 bg-white">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="space-y-3">
+          <Link href={zh ? "/zh" : "/"} className="inline-flex items-center gap-2 rounded-lg">
+            <BrandMark className="h-7 w-7" />
+            <span className="text-[15px] font-semibold tracking-tight text-gray-900">SVG Optimize</span>
           </Link>
-          <Link
-            href="/svg-edit"
-            className="text-blue-600 hover:text-gray-700"
-          >
-            {lang === "zh" ? "SVG 编辑器" : "SVG Editor"}
-          </Link>
-          <Link
-            href="/what-is-svg"
-            className="text-blue-600 hover:text-gray-700"
-          >
-            {lang === "zh" ? "SVG 是什么" : "What Is SVG"}
-          </Link>
-          <Link
-            href="/svg-vs-png"
-            className="text-blue-600 hover:text-gray-700"
-          >
-            {lang === "zh" ? "SVG 与 PNG" : "SVG vs PNG"}
-          </Link>
-          <Link
-            href="/svg-viewbox"
-            className="text-blue-600 hover:text-gray-700"
-          >
-            viewBox
-          </Link>
-          <Link href="/svgo" className="text-blue-600 hover:text-gray-700">
-            SVGO
-          </Link>
-          <Link
-            href="/svg-nan-path"
-            className="text-blue-600 hover:text-gray-700"
-          >
-            {lang === "zh" ? "NaN 路径检查" : "NaN in Paths"}
-          </Link>
-          <Link
-            href="/svg-optimization"
-            className="text-blue-600 hover:text-gray-700"
-          >
-            {lang === "zh" ? "SVG 优化实测" : "SVG Optimization"}
-          </Link>
-          <Link
-            href="/svg-compressor"
-            className="text-blue-600 hover:text-gray-700"
-          >
-            {lang === "zh" ? "SVG 压缩" : "SVG Compressor"}
-          </Link>
-          <Link
-            href="/svg-to-ico"
-            className="text-blue-600 hover:text-gray-700"
-          >
-            {lang === "zh" ? "SVG 转 ICO" : "SVG to ICO"}
-          </Link>
-          <Link
-            href="/svg-to-pdf"
-            className="text-blue-600 hover:text-gray-700"
-          >
-            {lang === "zh" ? "SVG 转 PDF" : "SVG to PDF"}
-          </Link>
-          <Link
-            href="/svg-to-base64"
-            className="text-blue-600 hover:text-gray-700"
-          >
-            {lang === "zh" ? "SVG 转 Base64" : "SVG to Base64"}
-          </Link>
-          <Link
-            href={lang === "en" ? "/privacy" : "/zh/privacy"}
-            className="text-blue-600 hover:text-gray-700"
-          >
-            Privacy Policy
-          </Link>
+          <p className="max-w-xs text-sm leading-6 text-gray-500">
+            {zh
+              ? "免费的 SVG 工具集。所有文件都在你的浏览器里处理，不会上传到服务器。"
+              : "Free SVG tools for designers and developers. Every file is processed in your browser and never uploaded."}
+          </p>
         </div>
-        <div className="flex justify-center pt-2">
-          <a
-            href="https://peerpush.com/p/svg-optimize"
-            target="_blank"
-            rel="noopener"
-            aria-label="SVG Optimize on PeerPush"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://peerpush.com/p/svg-optimize/badge.png"
-              alt="SVG Optimize on PeerPush"
-              width={230}
-              height={65}
-              loading="lazy"
-              style={{ width: 230, height: "auto" }}
-            />
-          </a>
+
+        <FooterColumn title={zh ? "工具" : "Tools"}>
+          {TOOL_LINKS.map((it) => (
+            <FooterLink key={it.href} href={it.href === "/" && zh ? "/zh" : it.href}>
+              {zh ? it.zh : it.en}
+            </FooterLink>
+          ))}
+        </FooterColumn>
+
+        <FooterColumn title={zh ? "指南" : "Guides"}>
+          {GUIDE_LINKS.map((it) => (
+            <FooterLink key={it.href} href={it.href}>
+              {zh ? it.zh : it.en}
+            </FooterLink>
+          ))}
+        </FooterColumn>
+
+        <FooterColumn title={zh ? "关于" : "About"}>
+          <FooterLink href={zh ? "/" : "/zh"}>{zh ? "English" : "中文版"}</FooterLink>
+          <FooterLink href={zh ? "/zh/privacy" : "/privacy"}>{zh ? "隐私政策" : "Privacy Policy"}</FooterLink>
+          <li className="pt-2">
+            <a
+              href="https://peerpush.com/p/svg-optimize"
+              target="_blank"
+              rel="noopener"
+              aria-label="SVG Optimize on PeerPush"
+              className="inline-block rounded-lg opacity-80 transition-opacity hover:opacity-100"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://peerpush.com/p/svg-optimize/badge.png"
+                alt="SVG Optimize on PeerPush"
+                width={180}
+                height={51}
+                loading="lazy"
+                style={{ width: 180, height: "auto" }}
+              />
+            </a>
+          </li>
+        </FooterColumn>
+      </div>
+      <div className="border-t border-gray-100">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs text-gray-400 sm:px-6">
+          <span>&copy; {new Date().getFullYear()} SVG Optimize</span>
+          <span>{zh ? "基于开源的 SVGO 构建" : "Built on the open-source SVGO"}</span>
         </div>
-        <div>
-          &copy; {new Date().getFullYear()} - SVG Optimizer&nbsp;|&nbsp;Powered by SVG
-          Optimizer
-        </div>
-      </footer>
+      </div>
+    </footer>
+  );
+}
+
+function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <p className="pb-3 text-sm font-medium text-gray-900">{title}</p>
+      <ul className="space-y-2">{children}</ul>
+    </div>
+  );
+}
+
+function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <li>
+      <Link href={href} className="text-sm text-gray-500 transition-colors hover:text-gray-900">
+        {children}
+      </Link>
+    </li>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { SiteFooter } from "../components/SiteFooter";
+import { PageShell } from "../components/PageShell";
 import { SvgToBase64Tool } from "../components/SvgToBase64Tool";
 import { SvgToBase64Article, svgToBase64Faqs } from "../components/SvgToBase64Article";
 
@@ -46,32 +45,18 @@ export default function SvgToBase64Page() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-200">
-      <main className="flex flex-col items-center px-2 pt-10">
-        <div className="flex w-full min-w-0 max-w-4xl flex-col gap-8 rounded-2xl border border-gray-100 bg-white/90 p-4 shadow-xl">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h1 className="mb-2 text-2xl font-extrabold tracking-tight text-gray-800 sm:text-3xl">
-              SVG to Base64 and Data URI
-            </h1>
-            <Link href="/" className="text-sm text-blue-600 hover:text-gray-700">
-              SVG Optimizer →
-            </Link>
-          </div>
-          <p className="text-base text-gray-500 sm:text-lg">
-            Get a base64 string and a URL-encoded data URI for the same SVG, side by side, with the byte size of
-            each. Paste either into CSS or an &lt;img&gt; tag.
-          </p>
-          <SvgToBase64Tool />
-          <SvgToBase64Article />
-        </div>
-        <SiteFooter lang="en" />
-      </main>
+    <>
+      <PageShell kind="tool" title="SVG to Base64 and Data URI" lede={<>Get a base64 string and a URL-encoded data URI for the same SVG, side by side, with the byte size of
+            each. Paste either into CSS or an &lt;img&gt; tag.</>}>
+        <div className="tool"><SvgToBase64Tool /></div>
+        <div className="doc mx-auto max-w-3xl pt-10"><SvgToBase64Article /></div>
+      </PageShell>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-    </div>
+    </>
   );
 }

@@ -62,7 +62,7 @@ export function SvgOptimizeZhArticle() {
   return (
     <article className="w-full min-w-0 max-w-4xl space-y-8 break-words text-left text-base leading-7 text-gray-800">
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           SVG 优化器会改掉什么
         </h2>
         <p>
@@ -78,7 +78,7 @@ export function SvgOptimizeZhArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">怎么用这个工具</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">怎么用这个工具</h2>
         <ol className="list-decimal space-y-3 pl-6">
           <li>
             在页面上选择文件、把文件拖进来，或直接粘贴 SVG 代码。原文件请另外留一份，
@@ -140,7 +140,7 @@ export function SvgOptimizeZhArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
           为什么在浏览器本地处理
         </h2>
         <p>
@@ -156,7 +156,7 @@ export function SvgOptimizeZhArticle() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-blue-700">主要开关都控制什么</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">主要开关都控制什么</h2>
         <ul className="list-disc space-y-3 pl-6">
           <li>
             <strong>文档清理。</strong>删除 doctype、XML 处理指令、注释、元数据、
@@ -193,7 +193,7 @@ export function SvgOptimizeZhArticle() {
       </section>
 
       <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-blue-700">常见问题</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-gray-900">常见问题</h2>
         {zhFaqs.map(({ question, answer }) => (
           <div key={question} className="space-y-2">
             <h3 className="text-lg font-semibold text-gray-900">{question}</h3>
