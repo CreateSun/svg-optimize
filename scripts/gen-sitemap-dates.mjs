@@ -38,6 +38,12 @@ const PAGE_SOURCES = {
     "src/app/components/SvgToPdfArticle.tsx",
     "src/app/components/SvgToPdfTool.tsx",
   ],
+  "/svg-to-base64": [
+    "src/app/svg-to-base64/page.tsx",
+    "src/app/components/SvgToBase64Article.tsx",
+    "src/app/components/SvgToBase64Tool.tsx",
+    "src/app/lib/dataUri.ts",
+  ],
   "/what-is-svg": ["src/app/what-is-svg/page.tsx", "src/app/components/WhatIsSvgArticle.tsx"],
   "/svg-vs-png": ["src/app/svg-vs-png/page.tsx", "src/app/components/SvgVsPngArticle.tsx"],
   "/svg-viewbox": ["src/app/svg-viewbox/page.tsx", "src/app/components/SvgViewBoxArticle.tsx"],

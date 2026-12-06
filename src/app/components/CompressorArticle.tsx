@@ -84,7 +84,12 @@ export function CompressorArticle() {
         <p>
           The browser workflow centers on checkboxes and a live preview. You can
           copy each result as SVG markup, Base64, or a CSS data-URI, or download
-          its SVG file. This page installs nothing. A browser session suits a
+          its SVG file. For a data URI, URL encoding is usually smaller than
+          Base64; the{" "}
+          <Link href="/svg-to-base64" className="text-blue-700 underline underline-offset-4">
+            SVG to data URI page
+          </Link>{" "}
+          measures both for your file. This page installs nothing. A browser session suits a
           batch you want to inspect visually while deciding which transformations
           to keep.
         </p>

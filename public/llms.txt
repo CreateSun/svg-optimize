@@ -42,6 +42,8 @@
   16/32/48/64/128/256 px, built locally.
 - [SVG to PDF](https://svg-optimize.com/svg-to-pdf): vector PDF output, with
   multi-file merge.
+- [SVG to Base64](https://svg-optimize.com/svg-to-base64): base64 and
+  URL-encoded data URIs side by side, with measured sizes before and after gzip.
 - [中文版](https://svg-optimize.com/zh): the same optimizer, in Chinese.
 
 ## What it does and does not do

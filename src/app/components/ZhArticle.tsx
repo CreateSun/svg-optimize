@@ -91,6 +91,11 @@ export function SvgOptimizeZhArticle() {
           <li>
             复制优化后的代码，或下载文件（多个结果可以打成一个 .zip）。复制支持纯 SVG、Base64 和 CSS data-URI
             三种格式，按目标环境选择，然后放回实际场景检查。
+            想知道 Base64 和 URL 编码哪个更小，可以用{" "}
+            <Link href="/svg-to-base64" className="text-blue-700 underline underline-offset-4">
+              SVG 转 Base64 / data URI 工具
+            </Link>
+            对比两种写法的字节数（页面为英文）。
           </li>
         </ol>
         <p>
