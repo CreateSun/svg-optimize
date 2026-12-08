@@ -1,0 +1,9 @@
+{
+  "name": "SVG Optimize",
+  "description": "Optimize SVGs with SVGO 3.3, compare URL-encoded vs Base64 Data URIs, copy React TSX/JSX, and export batch ZIP or Favicon .ico — 100% locally.",
+  "code": "plugin.js",
+  "icon": "icon.png",
+  "permissions": [
+    "content:read"
+  ]
+}

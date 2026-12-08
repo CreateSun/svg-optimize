@@ -29,5 +29,9 @@ export default defineConfig([
     "next-env.d.ts",
     // 构建产物：esbuild 打的 IIFE，源码在 scripts/build-svgo-web.mjs
     "public/svgo-web.js",
+    // Penpot 插件静态托管产物，源码在 plugins/penpot/
+    "public/penpot/**",
+    // 独立设计平台插件目录（自有 tsconfig 与构建）
+    "plugins/**",
   ]),
 ]);

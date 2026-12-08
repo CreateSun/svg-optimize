@@ -1,0 +1,21 @@
+{
+  "name": "svg-optimize-figma-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Figma Design & Dev Mode plugin for SVG Optimize — SVGO compression, Data URI, React JSX, ZIP and Favicon .ico export.",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/presets.test.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "svgo": "^3.3.2"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.109.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}

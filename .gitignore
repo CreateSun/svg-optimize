@@ -46,3 +46,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .ai-tracker/
+
+# design platform plugins
+plugins/*/node_modules/
+plugins/*/dist/

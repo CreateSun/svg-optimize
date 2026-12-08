@@ -1,0 +1,21 @@
+{
+  "name": "svg-optimize-penpot-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Penpot web plugin for SVG Optimize — SVGO 3.3 compression, Data URI, React JSX, ZIP and Favicon .ico export.",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "serve": "node serve.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "svgo": "^3.3.2"
+  },
+  "devDependencies": {
+    "@penpot/plugin-types": "^1.7.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}
