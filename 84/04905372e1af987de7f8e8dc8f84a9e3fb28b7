@@ -1,0 +1,120 @@
+plugins/figma/package.json
+  s_2a0e44ba0a2ea0::t_a2ed6f89fe2aad 1-21
+plugins/figma/manifest.json
+  s_2a0e44ba0a2ea0::t_3f41e2599dfbe2 1-20
+plugins/figma/src/ui.html
+  s_2a0e44ba0a2ea0::t_4b2a3eb9738f8a 1-549,554-701
+  s_2a0e44ba0a2ea0::t_7917c8eb83e6b4 550-553
+plugins/penpot/package.json
+  s_2a0e44ba0a2ea0::t_a9e99ac12b25f6 1-9,11-16,18-21
+  s_2a0e44ba0a2ea0::t_7e85a9fb8a5252 17
+  s_2a0e44ba0a2ea0::t_8a58ad95b77731 10
+plugins/penpot/src/ui.ts
+  s_2a0e44ba0a2ea0::t_716d9ae2b9e980 1-12,14-21,23-26,28-53,60,62-144,164-167,169-216,218-228,235-255,260-411,420-532,534-545
+  s_2a0e44ba0a2ea0::t_da74ec2eabf863 145-163,168
+  s_2a0e44ba0a2ea0::t_0bf1e98ba983f9 54-59,61
+  s_2a0e44ba0a2ea0::t_a878aa2b083a20 13,22,27
+  s_2a0e44ba0a2ea0::t_4a2bf216ff6a9c 217,229-234,256-259
+  s_2a0e44ba0a2ea0::t_2ba4b2ce14b028 412-419
+  s_2a0e44ba0a2ea0::t_93eed4f926b940 533
+plugins/figma/README.md
+  s_2a0e44ba0a2ea0::t_0e3d9c3f33d5cf 35,37-50
+  s_2a0e44ba0a2ea0::t_213d62adbb96b8 1-34,36,51-59
+plugins/figma/src/presets.ts
+  s_2a0e44ba0a2ea0::t_22bf67c93aacea 2-73,78,80,88-116,220-372
+  s_2a0e44ba0a2ea0::t_1564d8f8afd6dc 1
+  s_2a0e44ba0a2ea0::t_b04f49ff2425ec 117-219
+  s_2a0e44ba0a2ea0::t_6618a659eeb48e 74-77,79,81-87
+plugins/penpot/public/manifest.json
+  s_2a0e44ba0a2ea0::t_6e2c431f4fb1bf 1-9
+next.config.ts
+  s_2a0e44ba0a2ea0::t_1b675069508e53 4-15
+public/_headers
+  s_2a0e44ba0a2ea0::t_730f2975f275e4 1-4
+plugins/figma/assets/cover.svg
+  s_2a0e44ba0a2ea0::t_c3a862fd6a4811 56-57,59-60,62-63,66,68-69,71-72
+  s_2a0e44ba0a2ea0::t_4a9408d2d337b3 1-55,58,61,64-65,67,70,73-132
+plugins/figma/src/code.ts
+  s_2a0e44ba0a2ea0::t_e2227d09d8b36f 44-47,53-55
+  s_2a0e44ba0a2ea0::t_122a9ad7dbbc10 1-43,48-52,56-102
+.gitignore
+  s_2a0e44ba0a2ea0::t_2d0e3760049970 49-52
+plugins/figma/dev-preview.html
+  s_2a0e44ba0a2ea0::t_a860600c6c2061 176-177
+  s_2a0e44ba0a2ea0::t_35519c78b21019 1-175,178-207
+plugins/penpot/tsconfig.json
+  s_2a0e44ba0a2ea0::t_6380eb24678aee 1-16
+package.json
+  s_2a0e44ba0a2ea0::t_d568206684ab9e 14
+tsconfig.json
+  s_2a0e44ba0a2ea0::t_83c343e62d1088 39-40
+public/penpot/plugin.js
+  s_2a0e44ba0a2ea0::t_a57ef183300445 1
+plugins/figma/assets/LISTING.md
+  s_2a0e44ba0a2ea0::t_d751e628883781 1-46
+plugins/figma/src/types.ts
+  s_2a0e44ba0a2ea0::t_fddd166f34ffc6 6-12,18
+  s_2a0e44ba0a2ea0::t_bdc19b74935e5c 1-5,13-17,19-49
+public/penpot/index.html
+  s_2a0e44ba0a2ea0::t_a57ef183300445 1-425
+plugins/penpot/src/index.html
+  s_2a0e44ba0a2ea0::t_cb2af53150d1f9 1-159,164-291
+  s_2a0e44ba0a2ea0::t_354fc1da71af9f 160-163
+plugins/penpot/src/svgo-browser.d.ts
+  s_2a0e44ba0a2ea0::t_f512439c689a40 1-4
+eslint.config.mjs
+  s_2a0e44ba0a2ea0::t_3434fe370924dc 32-33
+  s_2a0e44ba0a2ea0::t_54de27be195447 34-35
+plugins/penpot/serve.mjs
+  s_2a0e44ba0a2ea0::t_679c0d37945338 1-58
+public/penpot/manifest.json
+  s_2a0e44ba0a2ea0::t_a57ef183300445 1-9
+plugins/figma/tsconfig.json
+  s_2a0e44ba0a2ea0::t_0bd65809b08c37 1-15
+plugins/penpot/README.md
+  s_2a0e44ba0a2ea0::t_428d1abd61ab1f 15-18
+  s_2a0e44ba0a2ea0::t_3bfcb5d27f465c 1-14,19-25
+plugins/penpot/build.mjs
+  s_2a0e44ba0a2ea0::t_d9295f34b9fb16 1-94,96
+  s_2a0e44ba0a2ea0::t_232411d5b834a2 95
+plugins/figma/src/svgo-browser.d.ts
+  s_2a0e44ba0a2ea0::t_5722a1295d9d5b 1-4
+plugins/figma/test/presets.test.mjs
+  s_2a0e44ba0a2ea0::t_00531bb2ef82a0 105-124
+  s_2a0e44ba0a2ea0::t_54d8c42ab7d4d7 1-21,23-104,125-127
+  s_2a0e44ba0a2ea0::t_511fc2caf55d71 22
+plugins/figma/assets/icon.svg
+  s_2a0e44ba0a2ea0::t_f1251317c8b157 1-19
+plugins/penpot/src/plugin.ts
+  s_2a0e44ba0a2ea0::t_e6f78e4df71cce 19,27,31-33
+  s_2a0e44ba0a2ea0::t_04d9f4d06b7f4c 1-18,20-26,28-30,34-75
+plugins/figma/src/ui.ts
+  s_2a0e44ba0a2ea0::t_5ae683a7965210 543
+  s_2a0e44ba0a2ea0::t_f2ef86810b8fa0 1-12,14-18,20-22,24-37,39,41-113,133-136,138-196,198-208,215-237,243-411,420-542,544-557
+  s_2a0e44ba0a2ea0::t_9711bed38d1114 13,19,23
+  s_2a0e44ba0a2ea0::t_8607962f786185 38,40
+  s_2a0e44ba0a2ea0::t_a0c9304af5f412 114-132,137
+  s_2a0e44ba0a2ea0::t_3cf2eddf73cee3 412-419
+  s_2a0e44ba0a2ea0::t_a50a3a4bb89111 197,209-214,238-242
+plugins/figma/build.mjs
+  s_2a0e44ba0a2ea0::t_50b6c315952da7 29
+  s_2a0e44ba0a2ea0::t_0459bca8a8edc2 63
+  s_2a0e44ba0a2ea0::t_1948eea3a4061f 1-23,27-28,30-62,64-81
+  s_2a0e44ba0a2ea0::t_602993ff0b0085 24-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "8404905372e1af987de7f8e8dc8f84a9e3fb28b7",
+  "prompts": {},
+  "sessions": {
+    "s_2a0e44ba0a2ea0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3a968f94-3fa2-443e-85b3-ed7acd5e9515",
+        "model": "gemini-4-neon@1m"
+      },
+      "human_author": "yucui <yucui@trip.com>"
+    }
+  }
+}
