@@ -4,7 +4,7 @@
 SVG Optimize — Clean SVG, Data URI, JSX & Favicon
 
 ## Tagline (max 100 chars)
-Optimize SVGs with SVGO 3.3 in Design & Dev Mode. Copy Data URI, React JSX, or export ZIP & .ico.
+Copy ready-to-ship code from Figma: Data URI, React JSX, favicon .ico, optimized SVG.
 
 ## Category
 Development / Import & Export
@@ -17,30 +17,40 @@ https://svg-optimize.com
 
 ## Description
 
-Export production-ready SVGs straight from Figma **Design Mode** and **Dev Mode** — 100% offline, with zero uploads.
+Figma shows you a design. Hand it to a developer and it becomes a different problem: which Data URI encoding is smaller, whether the icon inherits `currentColor`, whether the favicon is one file or five, whether the layer IDs survive. This plugin answers those inside Figma instead of in a browser tab afterwards.
 
-Powered by **SVGO 3.3** and the browser utilities behind [svg-optimize.com](https://svg-optimize.com).
+Everything runs 100% offline. No uploads, no account, `networkAccess.allowedDomains: ["none"]`.
 
-### What you get
-- **Instant SVGO 3.3 compression**: Select any vector, icon, or frame to see before/after byte size, percentage saved, and `viewBox` status in real time.
-- **Built-in NaN path guard**: Automatically detects when SVGO emits corrupted `NaN` path coordinates and falls back safely.
-- **4 ready-to-use presets**:
-  - **Safe**: Lossless SVGO defaults while always keeping `viewBox`.
-  - **currentColor**: Replaces fills and strokes with `currentColor` for single-color icons.
-  - **Inline**: Strips `xmlns` and fixed dimensions for responsive inline HTML.
-  - **Keep IDs**: Preserves Figma layer IDs for CSS/JS animations.
-- **Copy in the format developers actually need**:
-  - Clean **SVG** (with checkerboard / light / dark preview)
-  - **URL-encoded vs Base64 Data URI** side-by-side with live byte counts (automatically highlights the smaller format; copy as Raw URI, CSS `background-image`, or `<img>`)
-  - **React TSX / JSX** component with camelCase attributes and `{...props}`
-- **One-click exports**:
-  - Single `.svg` or batch `.zip` when multiple layers are selected
-  - Multi-resolution **Favicon `.ico`** (16, 32, 48, 256px) rendered locally via Canvas
+### Copy the format you are actually going to ship
+
+- **URL-encoded vs Base64 Data URI**, side by side with live byte counts. It tells you which one is smaller instead of leaving you to guess. Copy as a raw URI, a CSS `background-image`, or an `<img>` tag.
+- **React TSX / JSX**: camelCase attributes and `{...props}` spread, ready to paste into a component.
+- **Multi-resolution favicon `.ico`**: 16 / 32 / 48 / 256px packed into one real `.ico`, rendered locally with Canvas. No server round trip.
+- **Clean SVG** with checkerboard, light and dark previews, so you catch a transparent-hole mistake before it ships.
+
+### Pick the right preset for the job
+
+- **currentColor**: rewrites every fill and stroke to `currentColor`, so one CSS rule recolours the whole icon.
+- **Inline**: strips `xmlns` and the fixed `width`/`height`, keeps `viewBox`, for pasting straight into HTML.
+- **Keep IDs**: preserves Figma's own layer IDs (`clip0_1234_5678` instead of `a`). Use this when two icons share a page and the shortened IDs would collide.
+- **Safe**: lossless defaults, `viewBox` always kept.
+
+### Batch and combine
+
+Select several layers and export them separately (as a `.zip`) or merge them into one SVG positioned exactly as they sit on the canvas.
+
+### About the optimization
+
+Byte savings depend on what Figma emitted. Across typical exports, a plain rectangle saves about 3%, an icon with a `clipPath` about 17%, and a grouped layer with named IDs about 32%. Smaller shapes have less to strip, so treat the presets as a delivery aid rather than a size guarantee.
+
+A NaN path guard watches for SVGO emitting corrupted coordinates and falls back to the original instead of shipping a broken file.
 
 ### Privacy
-This plugin runs 100% locally inside Figma (`networkAccess.allowedDomains: ["none"]`). Your designs never leave your machine.
 
-Need all 39 SVGO toggles, batch external file optimization, or viewBox / NaN path diagnostics? Visit [svg-optimize.com](https://svg-optimize.com).
+Runs entirely inside Figma. Your designs never leave your machine.
+
+Need all 39 SVGO toggles, batch optimization of external files, or viewBox / NaN diagnostics? Visit [svg-optimize.com](https://svg-optimize.com).
 
 ## Release Notes (v0.1.0)
-Initial release: Design Mode & Dev Mode support, SVGO 3.3 presets, URL-encoded vs Base64 Data URI comparison, React TSX/JSX export, batch ZIP export, and multi-resolution Favicon `.ico` export.
+Initial release: Design Mode & Dev Mode support, URL-encoded vs Base64 Data URI comparison, React TSX/JSX export, multi-resolution Favicon `.ico` export, batch ZIP export, and four SVGO 3.3 presets.
+
