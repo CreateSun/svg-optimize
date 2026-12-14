@@ -1,0 +1,20 @@
+plugins/figma/assets/LISTING.md
+  s_2470d96fda7345::t_3faf6a0693f64c 7,20-25,27-32,35-46,50-52,55-56
+  s_2470d96fda7345::t_0fd262b2d22aa7 26,33-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "a53da53c9c5d617525c7e4f9f9acbf0010b18ab6",
+  "prompts": {},
+  "sessions": {
+    "s_2470d96fda7345": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b7a597f-29e7-49d2-8e2d-ed2fc436e202",
+        "model": "group/ada-deepseek-auto"
+      },
+      "human_author": "yucui <yucui@trip.com>"
+    }
+  }
+}
