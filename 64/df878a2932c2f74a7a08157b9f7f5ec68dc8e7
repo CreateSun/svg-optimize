@@ -1,0 +1,22 @@
+plugins/figma/src/ui.html
+  s_2470d96fda7345::t_87b1d25bc5a8cd 560-564,574-600
+  s_2470d96fda7345::t_c6e01025805760 178
+  s_2470d96fda7345::t_6287e891eb3fee 565-573
+  s_2470d96fda7345::t_41b29e14907938 179
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "64df878a2932c2f74a7a08157b9f7f5ec68dc8e7",
+  "prompts": {},
+  "sessions": {
+    "s_2470d96fda7345": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b7a597f-29e7-49d2-8e2d-ed2fc436e202",
+        "model": "group/ada-deepseek-auto"
+      },
+      "human_author": "yucui <yucui@trip.com>"
+    }
+  }
+}
