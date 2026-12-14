@@ -35,6 +35,17 @@ export interface OptimizeOptions {
   preset: PresetId;
   floatPrecision: number;
   pretty: boolean;
+  /**
+   * True for a composite produced by combineSvgLayers (one root <svg> holding
+   * several child <svg> elements). The "inline" preset's removeXMLNS and
+   * removeDimensions are only safe on a standalone file:
+   *   - removing the root xmlns makes browsers parse the download as generic
+   *     XML and show a source tree instead of rendering it;
+   *   - removeDimensions also strips width/height from the NESTED svgs, which
+   *     each need those to size their viewport, so the layers collapse on top
+   *     of each other.
+   */
+  combined?: boolean;
 }
 
 export interface OptimizeResult {
@@ -69,6 +80,31 @@ const toCurrentColorPlugin: PluginConfig = {
   }),
 };
 
+/**
+ * "Inline" for a combined SVG: drop width/height from the ROOT <svg> only.
+ * SVGO's stock removeDimensions walks every <svg> element, and the nested ones
+ * are the layers — without width/height each layer loses its viewport and the
+ * shapes stack at the origin. removeXMLNS is skipped entirely: a downloaded
+ * file without xmlns is shown as an XML source tree instead of rendering.
+ */
+const removeRootDimensionsPlugin: PluginConfig = {
+  name: "svgOptimizeRemoveRootDimensions",
+  fn: () => {
+    let isRoot = false;
+    return {
+      element: {
+        enter: (node, parentNode) => {
+          isRoot = parentNode.type === "root";
+          if (isRoot && node.name === "svg" && node.attributes.viewBox) {
+            delete node.attributes.width;
+            delete node.attributes.height;
+          }
+        },
+      },
+    };
+  },
+};
+
 function buildSvgoConfig(opts: OptimizeOptions): Config {
   const precision = Math.max(0, Math.min(6, Math.round(opts.floatPrecision)));
   const overrides: Record<string, false> = {
@@ -91,7 +127,11 @@ function buildSvgoConfig(opts: OptimizeOptions): Config {
   }
 
   if (opts.preset === "inline") {
-    plugins.push("removeDimensions", "removeXMLNS");
+    if (opts.combined) {
+      plugins.push(removeRootDimensionsPlugin);
+    } else {
+      plugins.push("removeDimensions", "removeXMLNS");
+    }
   }
 
   return {

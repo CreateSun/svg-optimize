@@ -123,7 +123,9 @@ function recomputeAll(): void {
         id: "combined",
         name: `combined-${state.rawLayers.length}-layers`,
         rawSvg: mergedSvg,
-        result: optimizeSvg(mergedSvg, opts),
+        // The merged tree has child <svg> elements whose width/height and the
+        // root's xmlns must survive; see OptimizeOptions.combined.
+        result: optimizeSvg(mergedSvg, { ...opts, combined: true }),
       },
     ];
     state.activeIndex = 0;

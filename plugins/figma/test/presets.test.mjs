@@ -122,6 +122,56 @@ test("combineSvgLayers merges multiple shapes preserving relative bounds and sco
   assert.equal(optimized.viewBox, "0 0 336 89");
 });
 
+// Regression: "inline" on a COMBINED svg used to strip the root xmlns and the
+// width/height of every NESTED svg. The download then opened as an XML source
+// tree instead of rendering, and the layers collapsed onto each other.
+test("inline preset keeps xmlns and nested layer dimensions on a combined svg", () => {
+  const layerA = `<svg xmlns="http://www.w3.org/2000/svg" width="34" height="134" viewBox="0 0 34 134"><path fill="#D9D9D9" d="M0 0h34v134H0z"/></svg>`;
+  const layerB = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="20" viewBox="0 0 16 20"><path fill="#D9D9D9" d="M0 0h16v20H0z"/></svg>`;
+
+  const merged = combineSvgLayers([
+    { name: "A", rawSvg: layerA, bounds: { x: 0, y: 0, width: 34, height: 134 } },
+    { name: "B", rawSvg: layerB, bounds: { x: 43, y: 60, width: 16, height: 20 } },
+  ]);
+  assert.ok(merged.includes('xmlns="http://www.w3.org/2000/svg"'));
+
+  const out = optimizeSvg(merged, {
+    preset: "inline",
+    floatPrecision: 2,
+    pretty: false,
+    combined: true,
+  });
+
+  // The file still declares the SVG namespace, so a browser renders it.
+  assert.ok(
+    out.svg.includes('xmlns="http://www.w3.org/2000/svg"'),
+    "root xmlns must survive on a combined svg, otherwise browsers show XML source"
+  );
+
+  // The root is sized by viewBox only (that is what "inline" means) ...
+  const rootTag = /<svg\b[^>]*>/.exec(out.svg)[0];
+  assert.ok(!/\bwidth=/.test(rootTag), `root should drop width, got: ${rootTag}`);
+  assert.ok(!/\bheight=/.test(rootTag), `root should drop height, got: ${rootTag}`);
+  assert.ok(/viewBox="0 0 59 134"/.test(rootTag));
+
+  // ... but every nested layer keeps the width/height that positions it.
+  const nested = out.svg.match(/<svg\b[^>]*\bx=[^>]*>/g) || [];
+  assert.equal(nested.length, 1, "expected one offset (nested) svg");
+  assert.ok(/\bwidth="16"/.test(nested[0]) && /\bheight="20"/.test(nested[0]),
+    `nested layer lost its size, got: ${nested[0]}`);
+});
+
+test("inline preset still strips dims and xmlns for a standalone svg", () => {
+  const out = optimizeSvg(SAMPLE_FIGMA_SVG, {
+    preset: "inline",
+    floatPrecision: 2,
+    pretty: false,
+  });
+  assert.ok(!/xmlns=/.test(out.svg), "standalone inline output should stay xmlns-free");
+  const rootTag = /<svg\b[^>]*>/.exec(out.svg)[0];
+  assert.ok(!/\bwidth=/.test(rootTag) && !/\bheight=/.test(rootTag));
+});
+
 process.on("exit", () => {
   rmSync(outFile, { force: true });
 });
