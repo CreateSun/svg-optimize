@@ -1,0 +1,19 @@
+plugins/penpot/assets/cover-1390x724.svg
+  s_2a0e44ba0a2ea0::t_7ffda2c4ddc04e 1-115
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "5f8330180c62c2e81f9c2fb762a0aa95326efa1c",
+  "prompts": {},
+  "sessions": {
+    "s_2a0e44ba0a2ea0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3a968f94-3fa2-443e-85b3-ed7acd5e9515",
+        "model": "gemini-4-neon@1m"
+      },
+      "human_author": "yucui <yucui@trip.com>"
+    }
+  }
+}
