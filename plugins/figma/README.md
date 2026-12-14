@@ -54,6 +54,7 @@ Figma requires Figma Desktop (free on macOS/Windows) to load a local `manifest.j
 
 ## Publishing Checklist
 
-- Replace `"id": "svg-optimize-figma-dev"` in `manifest.json` with the Plugin ID assigned by Figma when creating a new draft plugin in Figma Desktop.
-- Prepare a 1920×1080 cover image + 128×128 icon.
-- Link `https://svg-optimize.com` in the plugin description and support URL.
+- `manifest.json` carries the real Plugin ID assigned by Figma (`1714245518061819359`). Keep it — published updates must use the same ID.
+- Asset sizes are already correct: `assets/icon.png` (128×128) and `assets/cover.png` (1920×1080).
+- Listing copy lives in `assets/LISTING.md`; paste it into the publish form as-is.
+- Support / Website URL: `https://svg-optimize.com`
