@@ -46,4 +46,8 @@ export type UiToPluginMessage =
       type: "notify";
       message: string;
       error?: boolean;
+    }
+  | {
+      type: "open-external";
+      url: string;
     };

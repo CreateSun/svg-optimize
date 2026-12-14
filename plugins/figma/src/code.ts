@@ -98,5 +98,12 @@ figma.ui.onmessage = (msg: UiToPluginMessage) => {
 
   if (msg.type === "notify") {
     figma.notify(msg.message, { error: !!msg.error, timeout: 2200 });
+    return;
+  }
+
+  // Links inside the plugin iframe cannot open a browser tab on their own.
+  // openExternal is the only supported path, and it does not need networkAccess.
+  if (msg.type === "open-external" && /^https:\/\/svg-optimize\.com(\/|$)/.test(msg.url)) {
+    figma.openExternal(msg.url);
   }
 };

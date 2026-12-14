@@ -42,6 +42,11 @@
       display: flex;
       flex-direction: column;
       height: 100vh;
+      /* Dev Mode renders this UI in a ~280px inspect panel, narrower than the
+         420px modal. Without this the preset bar and footer overflow sideways
+         and Figma gets a horizontal scrollbar. */
+      min-width: 0;
+      overflow-x: hidden;
     }
 
     /* Header */
@@ -106,6 +111,7 @@
       gap: 6px;
       font-size: 11px;
       color: var(--text-sec);
+      min-width: 0;
     }
 
     .stats-bytes {
@@ -129,6 +135,7 @@
       font-size: 10px;
       color: var(--text-sec);
       max-width: 150px;
+      min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -142,15 +149,17 @@
       flex-direction: column;
       gap: 7px;
       flex-shrink: 0;
+      min-width: 0;
     }
 
     .preset-bar {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 4px;
       background: var(--bg-sec);
       padding: 3px;
       border-radius: var(--radius);
+      min-width: 0;
     }
 
     .preset-btn {
@@ -164,6 +173,11 @@
       cursor: pointer;
       transition: background 0.12s, color 0.12s;
       white-space: nowrap;
+      /* "currentColor" is wider than a quarter of the 280px Dev Mode panel;
+         let it shrink and ellipsis instead of pushing the bar wider. */
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .preset-btn:hover {
@@ -183,6 +197,8 @@
       gap: 10px;
       font-size: 11px;
       color: var(--text-sec);
+      flex-wrap: wrap;
+      min-width: 0;
     }
 
     .opt-inline {
@@ -516,14 +532,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-size: 10.5px;
       color: var(--text-sec);
       flex-shrink: 0;
+      flex-wrap: wrap;
+      min-width: 0;
     }
 
     .brand-links {
       display: flex;
       gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
     }
 
     .brand-links a {
@@ -691,8 +712,8 @@
     <div class="brand-footer">
       <span>SVGO 3.3 · 100% Offline</span>
       <div class="brand-links">
-        <a href="https://svg-optimize.com/?utm_source=figma_plugin&utm_medium=footer" target="_blank" rel="noopener">Advanced (39 plugins) ↗</a>
-        <a href="https://svg-optimize.com/svg-viewbox?utm_source=figma_plugin&utm_medium=footer" target="_blank" rel="noopener">viewBox ↗</a>
+        <a href="https://svg-optimize.com/?utm_source=figma_plugin&utm_medium=footer" data-external>Advanced (39 plugins) ↗</a>
+        <a href="https://svg-optimize.com/svg-viewbox?utm_source=figma_plugin&utm_medium=footer" data-external>viewBox ↗</a>
       </div>
     </div>
   </div>

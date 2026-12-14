@@ -520,6 +520,16 @@ function bindEvents(): void {
   $("btnDownload").addEventListener("click", () => {
     void handleDownload();
   });
+
+  // The plugin iframe cannot open a browser tab itself; hand the URL to the
+  // plugin code, which calls figma.openExternal.
+  document.querySelectorAll<HTMLAnchorElement>("a[data-external]").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const url = a.getAttribute("href");
+      if (url) postToPlugin({ type: "open-external", url });
+    });
+  });
 }
 
 window.onmessage = (event: MessageEvent<{ pluginMessage?: PluginToUiMessage }>) => {
