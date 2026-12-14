@@ -1,0 +1,21 @@
+plugins/figma/manifest.json
+  s_2470d96fda7345::t_78fec6e374e3c0 3
+plugins/figma/README.md
+  s_2470d96fda7345::t_3459a93dfcc0e4 57-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.56-trip",
+  "base_commit_sha": "b9e7ba9c058ed52ad7d9eda4302be581fddde56e",
+  "prompts": {},
+  "sessions": {
+    "s_2470d96fda7345": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b7a597f-29e7-49d2-8e2d-ed2fc436e202",
+        "model": "group/ada-deepseek-auto"
+      },
+      "human_author": "yucui <yucui@trip.com>"
+    }
+  }
+}
